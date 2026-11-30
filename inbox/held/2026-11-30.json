@@ -1,0 +1,327 @@
+{
+  "updates": [
+    {
+      "id": "2026-11-29-aws-sagemaker-ai-optimizer",
+      "date": "2026-11-29",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "agent-guided model lifecycle",
+      "impact": "Step-change",
+      "title": "Amazon SageMaker AI adds agent-guided model optimization",
+      "whatChanged": "Amazon SageMaker AI launched SageMaker AI optimizer on 29 November in US East (N. Virginia) and US West (Oregon). Its agent turns use cases into evaluation criteria, ranks models by quality, latency, and cost, then links prompt optimization, fine-tuning, deployment, and live-traffic monitoring.",
+      "whyCare": "You can compare models, apply selected improvements, and monitor production use in one managed workflow. Compare its criteria and results with your eval suite, and plan for the two-region availability.",
+      "before": "Teams used separate tools to evaluate data, tune models, deploy them, and check quality in production.",
+      "after": "Teams can rank candidate models by configured quality, latency, and cost goals. They can choose improvements and track live traffic in SageMaker AI.",
+      "learn": "Define quality, latency, and cost thresholds before testing the workflow. Compare rankings with your evals. Review the two supported Regions.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - SageMaker AI optimizer",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/"
+        }
+      ],
+      "architectureImplication": "Use the optimizer to evaluate candidate models and track production quality in a managed loop. Keep independent evals and release gates because rankings and live sampling do not replace application-specific validation.",
+      "tradeoffs": [
+        "Two-region availability",
+        "Service-specific workflow",
+        "Independent evaluation required"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "model-selection",
+        "observability-and-evals",
+        "build-vs-buy"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-29-opensearch-trillion-scale-vectors",
+      "date": "2026-11-29",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "cost-optimized vector storage",
+      "impact": "Step-change",
+      "title": "Amazon OpenSearch Service adds trillion-vector storage",
+      "whatChanged": "Amazon OpenSearch Service added cost-optimized vector storage for OpenSearch 3.9. It offers hot and searchable warm tiers, float16, 1-bit quantization with rescoring, selective index loading, and GPU-assisted builds. AWS reports trillion-vector domains, p90 hot-data latency under 25 ms, recall above 90%, and over 40x lower cost per vector than default settings.",
+      "whyCare": "OpenSearch changes storage and precision trade-offs for large RAG or agent indexes. Benchmark recall and tail latency against your setup and other vector stores. AWS's figures describe a tested configuration.",
+      "before": "OpenSearch supported vector search, but its default storage settings lacked this warm-tier and quantized-storage combination.",
+      "after": "Teams can keep frequently used vectors hot and store less-used vectors in searchable, writable warm storage. They can also use quantization and rescoring.",
+      "learn": "Test recall, p90 latency, ingestion time, and total index cost on OpenSearch 3.9 with OI2. Compare the query mix with your current vector database.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Databases"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - OpenSearch trillion-scale vector search",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/"
+        }
+      ],
+      "architectureImplication": "Separate hot and warm index data by access frequency, then choose float16 or quantized representations for retrieval. Budget for OI2 nodes and validate recall before moving production corpora.",
+      "tradeoffs": [
+        "Recall and precision",
+        "Warm-tier latency",
+        "Index configuration effort"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "cost-and-routing",
+        "rag-vs-long-context",
+        "deployment"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-29-aws-glue-data-catalog-semantic-context",
+      "date": "2026-11-29",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "semantic data catalog",
+      "impact": "Step-change",
+      "title": "AWS Glue Data Catalog adds AI asset search and lineage",
+      "whatChanged": "AWS added automatic metadata ingestion and semantic search to Glue Data Catalog on 29 November. The service catalogs data, models, and vector indexes, accepts business annotations, and exposes metadata as Iceberg tables. It also captures OpenLineage automatically and imports Snowflake Horizon and Databricks Unity Catalog data, including source lineage.",
+      "whyCare": "Agents can find datasets by business meaning while teams trace lineage across AWS and connected catalogs. GDC may consolidate custom data discovery. AWS charges for search, reads, writes, and authored metadata storage.",
+      "before": "Teams added business context to catalogs by hand and assembled semantic search and lineage from separate tools.",
+      "after": "Teams can search GDC annotations semantically, query metadata with SQL, and inspect lineage across AWS, Snowflake, and Databricks catalogs.",
+      "learn": "Compare GDC's source coverage with your catalog and OpenLineage pipeline. Test semantic matches, lineage correctness, refresh timing, and request charges with representative agent queries.",
+      "cloudPrimitives": [
+        "Storage",
+        "Databases"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - Glue Data Catalog semantic search",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/"
+        },
+        {
+          "name": "AWS What's New - Glue Data Catalog lineage for data and AI assets",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/"
+        },
+        {
+          "name": "AWS What's New - Glue Data Catalog Snowflake and Databricks integrations",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/"
+        }
+      ],
+      "architectureImplication": "Add the catalog as a metadata and context service alongside existing repositories. Let retrieval agents find candidate data assets, then enforce source-system permissions and verify freshness before querying.",
+      "tradeoffs": [
+        "Metadata quality",
+        "Cross-catalog freshness",
+        "Search and storage charges"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "rag-vs-long-context",
+        "integration-standards",
+        "build-vs-buy"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-30-aws-cloudformation-agent-deployment-controls",
+      "date": "2026-11-30",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "deployment safety controls",
+      "impact": "Incremental",
+      "title": "AWS adds 88 CloudFormation safeguards for agent deployments",
+      "whatChanged": "AWS added 88 managed data-protection and business-continuity controls to CloudFormation and CDK on 30 November. Resource-use checks run in Warn mode by default. Teams can set controls to Fail to stop risky stack operations. The controls cover CloudFormation, CDK, and SAM deployments across supported Regions except China.",
+      "whyCare": "Agents that propose infrastructure changes now face pre-deployment checks for destructive actions such as deleting active resources. Warn mode reports risk but deploys. Use Fail mode for checks that must block changes.",
+      "before": "CloudFormation offered proactive security and compliance checks. The managed controls add checks for resource activity and data loss.",
+      "after": "Teams can inspect 88 safeguards during deployment and set Warn or Fail behavior across accounts with StackSets.",
+      "learn": "Review the controls and set Fail mode for high-risk resources. Test CloudFormation, CDK, and SAM output before relying on warnings or blocks.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - CloudFormation and CDK proactive controls",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/"
+        }
+      ],
+      "architectureImplication": "Route agent infrastructure actions through CloudFormation Hooks and organization-wide settings. Start in Warn mode to expose impact, then promote tested controls to Fail for critical resources.",
+      "tradeoffs": [
+        "Coverage limited to CloudFormation paths",
+        "Warning mode does not block",
+        "Control tuning"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "human-approval",
+        "deployment"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-30-mistral-multimodal-embed",
+      "date": "2026-11-30",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "multimodal embedding model",
+      "impact": "Incremental",
+      "title": "Mistral releases Mistral Multimodal Embed for media search",
+      "whatChanged": "Mistral released Mistral Multimodal Embed (Clipstral) on 30 November. Its 1.24B-parameter Apache 2.0 weights embed images, 16-frame video clips, and multilingual text in one 1,024-dimensional space. The model accepts native-resolution images and arbitrary-length text. Mistral says it runs on one H100 or H200 GPU on premises or in a VPC.",
+      "whyCare": "You can search company image and video collections with text or visual examples using one locally deployable encoder. Test retrieval quality, index size, and throughput on your media before switching.",
+      "before": "Open encoders offered different image, video, resolution, and language support. Teams often used separate models for media and text retrieval.",
+      "after": "Teams can use one open model to search images and video with multilingual text or visual examples. They can deploy it alongside private media.",
+      "learn": "Compare Mistral Multimodal Embed with Qwen3-VL-Embedding, MetaCLIP, and SigLIP 2 on your data. Measure retrieval recall, indexing throughput, and index cost before replacing encoders.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Databases"
+      ],
+      "sources": [
+        {
+          "name": "Mistral - Introducing Mistral Multimodal Embed",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+        },
+        {
+          "name": "Mistral Multimodal Embed weights on Hugging Face",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed"
+        }
+      ],
+      "architectureImplication": "Add a shared multimodal embedding service to ingestion and query paths. Keep media permissions in the index. Benchmark frame sampling, latency, and vector storage against current search.",
+      "tradeoffs": [
+        "GPU capacity",
+        "Vector index storage",
+        "Model-specific evaluation"
+      ],
+      "vendors": [
+        "Other",
+        "Open models"
+      ],
+      "decisions": [
+        "model-selection",
+        "hosted-vs-open",
+        "deployment"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-30-ibm-granite-embedding-vision-r2",
+      "date": "2026-11-30",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "visual document embeddings",
+      "impact": "Incremental",
+      "title": "IBM releases Granite Embedding Vision R2 for OCR-free retrieval",
+      "whatChanged": "IBM Granite released Granite Embedding Vision R2 on 30 November. The 748M-parameter Apache 2.0 model embeds PDF page images in a global vector and about 600 region vectors. This enables OCR-free retrieval and reranking. IBM reports 35.3 pages per second on one H200 and 0.721 average nDCG across eight benchmarks.",
+      "whyCare": "You can search charts and scanned pages without OCR, layout extraction, and chunking. Multi-vector matching can improve page-level retrieval, but it raises storage needs and requires evaluation on your documents.",
+      "before": "Teams commonly used OCR, layout extraction, and text chunking before embedding documents. Visual retrieval used separate page encoders.",
+      "after": "Teams can index each page with a global vector, region vectors, or both. They can rerank candidates with the same model.",
+      "learn": "Test the model against your OCR and layout pipeline on scanned pages, charts, and tables. Compare nDCG, indexing speed, index size, and reranking cost.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Databases"
+      ],
+      "sources": [
+        {
+          "name": "IBM Granite on Hugging Face - Granite Embedding Vision R2",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2"
+        }
+      ],
+      "architectureImplication": "Use global vectors to shortlist pages and region vectors to rerank them. Keep embeddings, source pages, and access controls aligned. Budget for GPU preprocessing and index overhead.",
+      "tradeoffs": [
+        "Vector index storage",
+        "GPU throughput",
+        "Model-specific evaluation"
+      ],
+      "vendors": [
+        "IBM",
+        "Open models"
+      ],
+      "decisions": [
+        "rag-vs-long-context",
+        "model-selection",
+        "deployment"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "id": "2026-11-30-ibm-granite-docling-v2",
+      "date": "2026-11-30",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "document conversion models",
+      "impact": "Incremental",
+      "title": "IBM releases Granite Docling V2 conversion models",
+      "whatChanged": "IBM's Docling team released Granite Docling V2 2B and 500M on 30 November. Both Apache 2.0 models convert page images into DocLang with element types, positions, and reading order. IBM says the 2B model leads its ten-benchmark suite. The 500M model processes about 18.5 pages per second on one H100 with vLLM.",
+      "whyCare": "You can preserve table, formula, and layout structure during document ingestion with small open models. The two sizes give private RAG pipelines an accuracy-throughput choice.",
+      "before": "Teams used Granite Docling 258M or Nemotron 3.5 Parse, or combined OCR, layout detection, and parsing stages.",
+      "after": "Teams can run either model locally and turn each page into structured DocLang. They can convert it to Markdown, HTML, or JSON.",
+      "learn": "Compare Docling V2 with Granite Docling 258M and Nemotron Parse on forms, tables, and handwriting. Measure extraction errors and throughput with production page sizes.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "IBM Granite on Hugging Face - Granite Docling V2",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "name": "IBM Granite - Granite Docling V2 500M model card",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+        }
+      ],
+      "architectureImplication": "Insert Docling before chunking and indexing to preserve document structure. Export DocLang to Markdown, HTML, or JSON, then validate tables and formulas before retrieval.",
+      "tradeoffs": [
+        "Document-layout variability",
+        "GPU capacity",
+        "Extraction quality evaluation"
+      ],
+      "vendors": [
+        "IBM",
+        "Open models"
+      ],
+      "decisions": [
+        "hosted-vs-open",
+        "deployment",
+        "rag-vs-long-context"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    }
+  ]
+}

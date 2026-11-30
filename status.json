@@ -1,9 +1,64 @@
 {
-  "lastScan": "2026-11-29T14:17:51+01:00",
+  "lastScan": "2026-11-30T16:24:18+01:00",
   "publishedLastScan": 0,
-  "heldLastScan": 0,
-  "factCheck": null,
+  "heldLastScan": 7,
+  "factCheck": {
+    "ran": true,
+    "checked": 7,
+    "supported": 7,
+    "unsupported": 0,
+    "unverifiable": 0
+  },
   "held": [
+    {
+      "day": "2026-11-30",
+      "title": "Amazon SageMaker AI adds agent-guided model optimization",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "Amazon OpenSearch Service adds trillion-vector storage",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "AWS Glue Data Catalog adds AI asset search and lineage",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "AWS adds 88 CloudFormation safeguards for agent deployments",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "Mistral releases Mistral Multimodal Embed for media search",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "IBM releases Granite Embedding Vision R2 for OCR-free retrieval",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "title": "IBM releases Granite Docling V2 conversion models",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
     {
       "day": "2026-11-28",
       "title": "AWS adds Neptune Graph Sessions for agent workloads",
@@ -24,58 +79,6 @@
       "title": "OpenAI and Cisco release Shirudo for live Linux safeguards",
       "reasons": [
         "after: 37 words, limit 35"
-      ]
-    },
-    {
-      "day": "2026-11-22",
-      "title": "AWS Quick packages agents and integrations as plugins",
-      "reasons": [
-        "Fact check: More than 100 official plugins are available to browse. | The source says there are more than 100 skills and plugins in total, but it does not state that more than 100 official plugins are available.",
-        "Fact check: AWS Quick users previously assembled agents, skills, connectors and flows as separate workspace capabilities. | The source describes plugins and the bundle's current use, but says nothing about the previous workspace behavior."
-      ]
-    },
-    {
-      "day": "2026-11-19",
-      "title": "AWS adds full fine-tuning to SageMaker AI",
-      "reasons": [
-        "Fact check: “Full fine-tuning usually required teams to manage training compute elsewhere.” | Neither source states this prior requirement."
-      ]
-    },
-    {
-      "day": "2026-11-18",
-      "title": "AWS HyperPod Inference adds managed NVIDIA Dynamo deployments",
-      "reasons": [
-        "Fact check: Before: Teams built and operated distributed Dynamo serving components, pod placement and node recovery on Kubernetes. | The sources describe the HyperPod add-on and Dynamo as distributed inference software, but do not state that teams previously built those components in this way."
-      ]
-    },
-    {
-      "day": "2026-11-18",
-      "title": "GitHub adds Copilot Evals for skills, agents and MCP tools",
-      "reasons": [
-        "Fact check: Before: Copilot users had ad hoc results but no packaged repeat-run workflow. | The source describes the new repeatable eval workflow but says nothing explicit about the prior workflow."
-      ]
-    },
-    {
-      "day": "2026-11-18",
-      "title": "GitHub streams Copilot agent activity into Microsoft Agent 365",
-      "reasons": [
-        "Fact check: Before: GitHub Copilot activity stayed mainly in GitHub audit systems and Microsoft Agent 365 lacked a single view of Copilot sessions. | The source announces the new streaming capability but does not state or confirm the prior audit-system or Agent 365 state."
-      ]
-    },
-    {
-      "day": "2026-11-15",
-      "title": "Google Cloud sends agent telemetry to BigQuery for governance",
-      "reasons": [
-        "Fact check: The item says custom-agent transcripts can be sent to BigQuery. | The sources describe custom-agent traces and telemetry, but only describe transcript logging for first-party conversational analytics agents.",
-        "Fact check: The item says teams previously had no shared BigQuery path for first-party and custom-agent telemetry, logs, and evaluation results. | The sources announce the new framework but do not establish that teams previously lacked such a path."
-      ]
-    },
-    {
-      "day": "2026-11-15",
-      "title": "GitHub retires six Copilot models on 14 December",
-      "reasons": [
-        "Fact check: The item says all six models will be retired without exception. | The source exempts Claude Haiku 4.5 for individual subscribers on annual plans.",
-        "Fact check: The item presents automatic enablement of replacement models as universal. | The source limits automatic enablement to Enterprise and Business customers and notes that admins can turn off the global default or disable a model."
       ]
     }
   ]
