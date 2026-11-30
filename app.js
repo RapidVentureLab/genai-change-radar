@@ -21,8 +21,13 @@ const LAYER = Object.fromEntries(LAYERS.map((l, i) => [l.id, { ...l, index: i }]
 const IMPACT_RANK = { Disruptive: 0, "Step-change": 1, Incremental: 2, "Packaging / distribution": 3 };
 const TOPIC_VENDORS = new Set(["Open models", "Open standards", "Other"]);
 
+// Every visit opens at the top of the paper. Stop the browser from jumping back to an old
+// scroll position while the edition is still loading.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash && !location.hash.startsWith("#item-")) history.replaceState(null, "", location.pathname + location.search);
+
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc =(s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
   get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
@@ -325,7 +330,6 @@ function renderHistory() {
   renderSelected();
   renderNumbers();
   renderWatch();
-  reveal();
 }
 
 const TESTS = [
@@ -418,9 +422,63 @@ ${(x.decisions || []).length ? `<h4>Decisions this affects</h4><div class="chips
   $("readerProgress").style.transform = "scaleX(0)";
   if (push) history.replaceState(null, "", location.pathname + location.search + "#item-" + encodeURIComponent(x.id));
 }
+// Closing plays a short exit, quicker than the entrance. After a swipe down on a phone,
+// the reader carries on from where the finger let go.
 function closeReader() {
   const dlg = $("reader");
-  if (dlg.open) dlg.close();
+  if (!dlg.open || dlg.classList.contains("closing") || dlg.classList.contains("leaving")) return;
+  if (calm) { dlg.close(); return; }
+  const dragged = !!dlg.style.transform;
+  const ms = dragged || isPhone() ? 240 : 160;
+  if (dragged) {
+    dlg.classList.add("leaving");
+    dlg.style.transition = "transform .24s cubic-bezier(.32, .72, 0, 1)";
+    dlg.style.transform = "translateY(100%)";
+  } else {
+    dlg.classList.add("closing");
+  }
+  setTimeout(() => {
+    dlg.classList.remove("closing", "leaving");
+    dlg.style.transition = "";
+    dlg.style.transform = "";
+    dlg.close();
+  }, ms);
+}
+
+// Swipe down to close, for the phone reader and the filter sheet. Starts only when the panel
+// is scrolled to its top and the finger moves down; an upward move scrolls as normal.
+function swipeToClose(el, canStart, onClose) {
+  let y0 = null, t0 = 0, dy = 0, dragging = false;
+  el.addEventListener("touchstart", (e) => {
+    y0 = e.touches.length === 1 && canStart() ? e.touches[0].clientY : null;
+    t0 = performance.now(); dy = 0; dragging = false;
+  }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    const d = e.touches[0].clientY - y0;
+    if (!dragging) {
+      if (d < -4) { y0 = null; return; }
+      if (d < 10) return;
+      dragging = true;
+      el.style.transition = "none";
+    }
+    dy = Math.max(0, d - 10);
+    el.style.transform = `translateY(${dy}px)`;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  const end = () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (!dragging) return;
+    dragging = false;
+    const speed = dy / Math.max(1, performance.now() - t0);
+    if (dy > el.offsetHeight * 0.25 || speed > 0.4) { onClose(); return; }
+    el.style.transition = "transform .3s cubic-bezier(.32, .72, 0, 1)";
+    el.style.transform = "";
+    setTimeout(() => { if (!dragging) el.style.transition = ""; }, 300);
+  };
+  el.addEventListener("touchend", end);
+  el.addEventListener("touchcancel", end);
 }
 
 /* ---------- sharing ---------- */
@@ -443,27 +501,22 @@ async function share(id, btn) {
 /* ---------- phone filter sheet ---------- */
 const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
 function setSheet(open) {
+  const sheet = $("filters");
+  if (!open && sheet.style.transform) {
+    // After a swipe: let the sheet slide on from where the finger let go.
+    sheet.style.transition = "";
+    sheet.style.transform = "";
+  }
   document.body.classList.toggle("sheet-open", open);
-  $("sheetShade").hidden = !open;
   $("filterBtn").setAttribute("aria-expanded", String(open));
   $("stack").open = open && isPhone();
   if (open) $("sheetDone").focus();
 }
 
 /* ---------- scroll behaviour ---------- */
+// Stories, deadlines and decisions are on the page from the start: no fade-in while scrolling.
+// Readers come back every day, and a deadline should never be half-visible.
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let revealer = null;
-function reveal() {
-  if (calm || !("IntersectionObserver" in window)) return;
-  revealer = revealer || new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll(".brief, .notice, .decision, .history-list details, .history-foot, .numbers b").forEach((el) => {
-    if (el.classList.contains("rv")) return;
-    el.classList.add("rv");
-    revealer.observe(el);
-  });
-}
 function scrollBehaviour() {
   const bar = $("front");
   if ("IntersectionObserver" in window) {
@@ -509,7 +562,6 @@ function rerender() {
   renderFront();
   renderNotices();
   renderDecisions();
-  reveal();
 }
 
 function wire() {
@@ -519,7 +571,7 @@ function wire() {
     if (t.dataset.section) { state.section = t.dataset.section; rerender(); }
     else if (t.dataset.open) openReader(t.dataset.open);
     else if (t.dataset.mile) { state.sel = t.dataset.mile; renderHistory(); if (window.matchMedia("(max-width: 760px)").matches) openReader(t.dataset.mile); }
-    else if (t.dataset.decision) { state.decision = state.decision === t.dataset.decision ? null : t.dataset.decision; rerender(); $("front").scrollIntoView({ behavior: "smooth" }); }
+    else if (t.dataset.decision) { state.decision = state.decision === t.dataset.decision ? null : t.dataset.decision; rerender(); $("front").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
     else if (t.dataset.share) share(t.dataset.share, t);
     else if (t.id === "filterBtn") setSheet(!document.body.classList.contains("sheet-open"));
     else if (t.id === "sheetDone" || t.id === "sheetShade") setSheet(false);
@@ -527,8 +579,21 @@ function wire() {
     else if (t.dataset.stack === "clear") { state.stack.clear(); rerender(); }
     else if (t.dataset.stack === "done") { if (document.body.classList.contains("sheet-open")) setSheet(false); else $("stack").open = false; }
     else if (t.id === "clearFilters" || t.id === "clearFilters2") { Object.assign(state, { section: "all", action: false, q: "", decision: null }); state.stack.clear(); $("search").value = ""; $("needsAction").checked = false; rerender(); }
-    else if (t.id === "allBtn" || t.dataset.all) { state.showAll = !state.showAll; renderFront(); if (state.showAll) $("archive").scrollIntoView({ behavior: "smooth" }); }
+    else if (t.id === "allBtn" || t.dataset.all) { state.showAll = !state.showAll; renderFront(); if (state.showAll) $("archive").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
     else if (t.id === "readerClose") closeReader();
+  });
+  // In-page links (bottom bar, section guide, masthead) scroll to their section without
+  // writing #notices or #history into the address, so a reload or a saved link opens at the top.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id && !id.startsWith("item-") ? $(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   });
   $("stackPanel").addEventListener("change", (e) => {
     if (e.target.type !== "checkbox") return;
@@ -543,6 +608,10 @@ function wire() {
   let timer;
   $("search").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); rerender(); }, 200); });
   $("reader").addEventListener("click", (e) => { if (e.target === $("reader")) closeReader(); });
+  // Escape plays the same exit as the Back button.
+  $("reader").addEventListener("cancel", (e) => { e.preventDefault(); closeReader(); });
+  swipeToClose($("reader"), () => isPhone() && $("reader").open && $("reader").scrollTop <= 0, closeReader);
+  swipeToClose($("filters"), () => isPhone() && document.body.classList.contains("sheet-open") && $("filters").scrollTop <= 0, () => setSheet(false));
   $("reader").addEventListener("close", () => {
     document.documentElement.classList.remove("reading");
     if (location.hash.startsWith("#item-")) history.replaceState(null, "", location.pathname + location.search);
@@ -588,6 +657,8 @@ async function start() {
   renderHistory();
   wire();
   scrollBehaviour();
+  // Start at the top once the edition has rendered. Story links (#item-...) still open the story.
+  window.scrollTo(0, 0);
   openFromHash();
 }
 start();
