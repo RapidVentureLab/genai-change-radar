@@ -81,6 +81,11 @@ button, input, select { font: inherit; color: inherit; }
 .stack summary { list-style: none; min-height: 40px; display: inline-flex; align-items: center; gap: 0; padding: 0 12px; border: 1px solid var(--ink); background: var(--paper-light); font-size: 15px; font-weight: 600; cursor: pointer; }
 .stack summary::-webkit-details-marker { display: none; }
 .stack-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; width: 340px; background: var(--paper-light); border: 2px solid var(--ink); padding: 12px 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+/* 3. The "My stack" menu grows out of its button. Closing stays instant. Desktop only: on phones it lives in the filter sheet. */
+@media (min-width: 761px) {
+  .stack[open] .stack-panel { transform-origin: top left; animation: popin .15s cubic-bezier(.23, 1, .32, 1); }
+  @keyframes popin { from { opacity: 0; transform: scale(.97) translateY(-4px); } }
+}
 .stack-panel fieldset { border: 0; margin: 0 0 10px; padding: 0; }
 .stack-panel legend { font: 800 14px/1 var(--ui); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
 .stack-panel label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-right: 12px; font-size: 15px; }
@@ -275,12 +280,26 @@ html { -webkit-tap-highlight-color: transparent; }
 .brief:active, .headline:active, .decision:active, .notice button:active, .history-list button:active, .lead h2 button:active, .watch-main h3 button:active { opacity: .65; }
 a:active { opacity: .7; }
 .dock a:active, .takeaway a:active { opacity: 1; }
+/* Small, one-off motion. Each one marks a change the reader caused, or a fresh edition. */
+/* 1. Live dot: one soft pulse on load when the last scan is less than a day old. Never loops. */
+.live.fresh::before { animation: livepulse 1.2s ease-out .5s 1; }
+@keyframes livepulse { from { box-shadow: 0 0 0 0 rgba(46, 158, 68, .55); } to { box-shadow: 0 0 0 9px rgba(46, 158, 68, 0); } }
+/* 2. History: the picked dot's ring eases in and the story below fades in */
+.dot.picked[aria-pressed="true"] { animation: ringin .2s cubic-bezier(.23, 1, .32, 1); }
+@keyframes ringin { from { box-shadow: 0 0 0 4px var(--paper), 0 0 0 4px rgba(158, 27, 27, 0); } }
+.selected.swap { animation: swapin .18s cubic-bezier(.23, 1, .32, 1); }
+@keyframes swapin { from { opacity: 0; transform: translateY(4px); } }
+/* 4. "Copy link" to "Link copied": quick blur and fade instead of a jump */
+.txt-swap { transition: opacity .11s ease-out, filter .11s ease-out, transform .16s cubic-bezier(.23, 1, .32, 1); }
+.txt-swap.out { opacity: 0; filter: blur(2px); }
+
 /* Sections reached from the bottom bar or the guide take focus quietly */
 section[tabindex="-1"]:focus, div[tabindex="-1"]:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   dialog.reader[open], dialog.reader::backdrop, .sections.stuck .mini-mast { animation: none; }
-  .filters, body.sheet-open .filters, .sheet-shade, .sections { transition: none; }
+  .filters, body.sheet-open .filters, .sheet-shade, .sections, .txt-swap { transition: none; }
+  .live.fresh::before, .dot.picked[aria-pressed="true"], .selected.swap, .stack[open] .stack-panel { animation: none; }
 }
 
 /* Smaller screens */
@@ -311,7 +330,7 @@ section[tabindex="-1"]:focus, div[tabindex="-1"]:focus { outline: none; }
   .guide > :first-child p { font-size: 14px; font-family: var(--ui); color: var(--ink-soft); margin: 0; }
 
   /* Sticky section bar: tabs scroll sideways, filters live in a sheet */
-  .sections { flex-wrap: nowrap; gap: 8px; margin: 0 -16px; padding: 8px 16px; border-top: 1px solid var(--ink); transition: transform .28s ease; }
+  .sections { flex-wrap: nowrap; gap: 8px; margin: 0 -16px; padding: 8px 16px; border-top: 1px solid var(--ink); transition: transform .28s cubic-bezier(.23, 1, .32, 1); }
   body.tuck .sections { transform: translateY(-110%); }
   .sections > .label, .sections .sep, .newpill, .sections.stuck .mini-mast { display: none; }
   .tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 2px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }

@@ -106,6 +106,8 @@ function renderTop() {
   const fcText = fc && fc.ran && fc.checked ? ` · ${fc.supported} of ${fc.checked} confirmed by fact check` : "";
   const pub = STATUS ? ` · ${STATUS.publishedLastScan} new · ${STATUS.heldLastScan} held${fcText}` : "";
   $("scanStatus").textContent = `Last scan ${when}${pub}`;
+  // The live dot pulses once on load, and only when the last scan is less than a day old.
+  $("scanStatus").classList.toggle("fresh", !!last && Date.now() - new Date(last).getTime() < 864e5);
   const ms = DB.updates.filter((x) => x.kind === "milestone").length;
   $("guideHistory").textContent = `${ms} milestones since 2022, clickable`;
   $("histIntro").textContent = `${ms} milestones since ChatGPT, each checked against its primary source. A milestone changed what architects can build, or how they build it.`;
@@ -298,8 +300,8 @@ function renderHistory() {
     const watch = isWatching(x);
     const size = x.impact === "Disruptive" ? 18 : light ? 12 : 14;
     const cy = TOP0 + row * ROW_H + 30;
-    const cls = watch ? "dot watch" : light ? "dot light" : "dot";
     const sel = state.sel === x.id;
+    const cls = (watch ? "dot watch" : light ? "dot light" : "dot") + (sel && state.picked ? " picked" : "");
     const label = watch ? "Watching" : x.short || "";
     parts.push(`<button type="button" class="${cls}" data-mile="${esc(x.id)}" aria-pressed="${sel}" title="${esc(x.title)}" aria-label="${esc(fmtShort(x.date) + ": " + x.title)}" style="left: ${cx - size / 2}px; top: ${cy - size / 2}px; width: ${size}px; height: ${size}px"></button>`);
     if (!label) continue;
@@ -374,6 +376,10 @@ function renderSelected() {
 <h3>${esc(x.title)}</h3>
 <p>${esc(x.whyCare)}</p>
 <p class="meta">${watch ? "Being watched. The monthly review decides if it becomes a milestone." : `✓ Verified ${esc(fmtLong(x.verified || x.date))} · Milestone ${n + 1} of ${ms.length}`}${src ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">Primary source</a>` : ""} · <button type="button" class="linkbtn" data-open="${esc(x.id)}">Full story</button></p>`;
+  // When a reader picks a dot, the story below fades in so the change is easy to notice.
+  const box = $("selected");
+  box.classList.remove("swap");
+  if (state.picked && !calm) { void box.offsetWidth; box.classList.add("swap"); }
 }
 
 function renderNumbers() {
@@ -494,8 +500,14 @@ async function share(id, btn) {
   }
   try { await navigator.clipboard.writeText(url); } catch { return; }
   const old = btn.textContent;
-  btn.textContent = "Link copied";
-  setTimeout(() => (btn.textContent = old), 1800);
+  swapText(btn, "Link copied");
+  setTimeout(() => swapText(btn, old), 1800);
+}
+// Swap a button's label with a quick blur and fade, so the change reads as one motion.
+function swapText(el, text) {
+  if (calm) { el.textContent = text; return; }
+  el.classList.add("txt-swap", "out");
+  setTimeout(() => { el.textContent = text; el.classList.remove("out"); }, 110);
 }
 
 /* ---------- phone filter sheet ---------- */
@@ -570,12 +582,12 @@ function wire() {
     if (!t) return;
     if (t.dataset.section) { state.section = t.dataset.section; rerender(); }
     else if (t.dataset.open) openReader(t.dataset.open);
-    else if (t.dataset.mile) { state.sel = t.dataset.mile; renderHistory(); if (window.matchMedia("(max-width: 760px)").matches) openReader(t.dataset.mile); }
+    else if (t.dataset.mile) { const changed = state.sel !== t.dataset.mile; state.sel = t.dataset.mile; state.picked = changed; renderHistory(); state.picked = false; if (window.matchMedia("(max-width: 760px)").matches) openReader(t.dataset.mile); }
     else if (t.dataset.decision) { state.decision = state.decision === t.dataset.decision ? null : t.dataset.decision; rerender(); $("front").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
     else if (t.dataset.share) share(t.dataset.share, t);
     else if (t.id === "filterBtn") setSheet(!document.body.classList.contains("sheet-open"));
     else if (t.id === "sheetDone" || t.id === "sheetShade") setSheet(false);
-    else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => { t.textContent = "Link copied"; setTimeout(() => (t.textContent = "Copy link"), 1800); }); }
+    else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => { swapText(t, "Link copied"); setTimeout(() => swapText(t, "Copy link"), 1800); }); }
     else if (t.dataset.stack === "clear") { state.stack.clear(); rerender(); }
     else if (t.dataset.stack === "done") { if (document.body.classList.contains("sheet-open")) setSheet(false); else $("stack").open = false; }
     else if (t.id === "clearFilters" || t.id === "clearFilters2") { Object.assign(state, { section: "all", action: false, q: "", decision: null }); state.stack.clear(); $("search").value = ""; $("needsAction").checked = false; rerender(); }
