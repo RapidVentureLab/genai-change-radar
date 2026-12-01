@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-11-30T16:24:18+01:00",
+  "updatedAt": "2026-12-01T23:35:26+01:00",
   "mentalModel": {
     "layers": [
       {
@@ -5213,6 +5213,94 @@
         "hosted-vs-open",
         "deployment",
         "rag-vs-long-context"
+      ]
+    },
+    {
+      "id": "2026-12-01-github-copilot-targeted-model-rules-retirement",
+      "date": "2026-12-01",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "targeted model rule retirement",
+      "impact": "Incremental",
+      "title": "GitHub retires targeted Copilot model rules on 12 January",
+      "whatChanged": "GitHub stopped new enterprises from creating preview targeted organization model rules on 1 December. Existing rules remain until 12 January 2027, when GitHub migrates model access according to each rule and removes all rules. The change covers Copilot Business and Enterprise on github.com and GHE.com.",
+      "whyCare": "You lose a per-organization way to control Copilot model access. GitHub's migration can change model access for each organization. Check the result against your enterprise policy.",
+      "before": "Admins could use preview rules to enable or disable Copilot models for named organizations within an enterprise.",
+      "after": "New enterprises cannot create targeted rules. On 12 January, GitHub applies each enabled-model rule to its named organizations, adjusts disabled-model settings under the documented conditions, and removes all rules.",
+      "learn": "Inventory active rules. Compare GitHub's migration with your intended model availability. Move settings to organization or enterprise model policies before 12 January.",
+      "action": {
+        "type": "retirement",
+        "by": "2027-01-12",
+        "what": "Migrate targeted Copilot model rules to organization or enterprise model settings before GitHub removes the preview."
+      },
+      "cloudPrimitives": [
+        "Identity"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Targeted organization model rules are closing down",
+          "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+        }
+      ],
+      "architectureImplication": "Review model availability at enterprise and organization levels. Replace targeted rules with supported settings. Verify access in each organization after GitHub migrates the policy.",
+      "tradeoffs": [
+        "Policy granularity",
+        "Migration effort"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "model-selection",
+        "identity-and-permissions",
+        "security-and-guardrails"
+      ]
+    },
+    {
+      "id": "2026-11-30-ibm-granite-vision-r2",
+      "date": "2026-11-30",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "visual document retrieval",
+      "impact": "Incremental",
+      "title": "IBM releases Granite-Embedding-748M-Vision-R2",
+      "whatChanged": "IBM released Granite-Embedding-748M-Vision-R2 on 30 November under Apache 2.0. The 748-million-parameter model embeds document-page images and text, producing single-vector and multi-vector outputs from one pass. Teams can search charts, tables and scanned pages without an OCR or layout-extraction pipeline.",
+      "whyCare": "You can test visual page retrieval for documents where charts, tables or layout carry meaning. The open weights offer a self-hosted option. Multi-vector indexes need more storage than single-vector search.",
+      "before": "Teams could index OCR text or use existing visual-page retrievers. Text extraction pipelines add OCR, layout analysis and chunking before retrieval.",
+      "after": "Teams can render pages as images and embed them directly. One model creates a compact vector for first-stage search and multi-vectors for finer matching or reranking.",
+      "learn": "Compare retrieval quality, indexing speed and storage with your OCR-based pipeline and current visual retrievers. Check GPU needs and Apache 2.0 terms before indexing a large archive.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "IBM Granite on Hugging Face - Granite Embedding Vision R2",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2"
+        },
+        {
+          "name": "IBM Granite - Granite-Embedding-748M-Vision-R2 model card",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
+        },
+        {
+          "name": "IBM Research - Granite Embedding Vision R2 technical report",
+          "url": "https://arxiv.org/abs/2611.35217"
+        }
+      ],
+      "architectureImplication": "Choose visual page retrieval when meaning depends on layout, charts or tables. Compare its single-vector and multi-vector indexes with OCR-based RAG and established visual retrievers on accuracy, indexing cost and storage.",
+      "tradeoffs": [
+        "GPU indexing",
+        "Vector storage",
+        "Retrieval quality"
+      ],
+      "vendors": [
+        "IBM",
+        "Open models"
+      ],
+      "decisions": [
+        "rag-vs-long-context",
+        "hosted-vs-open",
+        "deployment"
       ]
     }
   ],

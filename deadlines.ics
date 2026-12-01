@@ -5,8 +5,22 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:The Daily Model deadlines
 BEGIN:VEVENT
+UID:2026-12-01-github-copilot-targeted-model-rules-retirement@genai-radar
+DTSTAMP:20261201T223740Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Deadline: GitHub retires targeted Copilot model rules on 12 Januar
+ y
+DESCRIPTION:Migrate targeted Copilot model rules to organization or enterp
+ rise model settings before GitHub removes the preview.\n\nhttps://thedail
+ ymodel.rapidventurelab.com/#item-2026-12-01-github-copilot-targeted-model
+ -rules-retirement
+URL:https://thedailymodel.rapidventurelab.com/#item-2026-12-01-github-copi
+ lot-targeted-model-rules-retirement
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-11-25-copilot-code-review-org-billing@genai-radar
-DTSTAMP:20261130T152801Z
+DTSTAMP:20261201T223740Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Deadline: GitHub defaults Copilot code review billing to organizat
@@ -19,7 +33,7 @@ URL:https://thedailymodel.rapidventurelab.com/#item-2026-11-25-copilot-cod
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-15-github-copilot-model-deprecations@genai-radar
-DTSTAMP:20261130T152801Z
+DTSTAMP:20261201T223740Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Deadline: GitHub retires three Copilot models on 16 November 2026

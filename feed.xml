@@ -6,7 +6,26 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Mon, 30 Nov 2026 15:24:18 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 22:35:26 GMT</lastBuildDate>
+    <item>
+      <title>GitHub retires targeted Copilot model rules on 12 January</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-01-github-copilot-targeted-model-rules-retirement</link>
+      <guid isPermaLink="false">2026-12-01-github-copilot-targeted-model-rules-retirement</guid>
+      <pubDate>Tue, 01 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You lose a per-organization way to control Copilot model access. GitHub's migration can change model access for each organization. Check the result against your enterprise policy. What to do: Inventory active rules. Compare GitHub's migration with your intended model availability. Move settings to organization or enterprise model policies before 12 January.</description>
+      <category>Production &amp; Business</category>
+      <category>GitHub</category>
+    </item>
+    <item>
+      <title>IBM releases Granite-Embedding-748M-Vision-R2</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-30-ibm-granite-vision-r2</link>
+      <guid isPermaLink="false">2026-11-30-ibm-granite-vision-r2</guid>
+      <pubDate>Mon, 30 Nov 2026 06:00:00 GMT</pubDate>
+      <description>You can test visual page retrieval for documents where charts, tables or layout carry meaning. The open weights offer a self-hosted option. Multi-vector indexes need more storage than single-vector search. What to do: Compare retrieval quality, indexing speed and storage with your OCR-based pipeline and current visual retrievers. Check GPU needs and Apache 2.0 terms before indexing a large archive.</description>
+      <category>Data &amp; Knowledge</category>
+      <category>IBM</category>
+      <category>Open models</category>
+    </item>
     <item>
       <title>NVIDIA publishes Nemotron Parse training data and fine-tuning</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-26-nvidia-nemotron-parse-open-data-finetuning</link>
@@ -450,24 +469,6 @@
       <description>You can reduce routine approval prompts while keeping human review for requests the model does not classify as clearly safe. Admins can keep assisted mode available while blocking Allow All. What to do: Pilot assisted mode on representative developer tasks. Review which requests proceed without approval. Set an enterprise default and decide whether policy allows Allow All.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>GitHub adds client-level Copilot usage metrics</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-23-github-copilot-client-usage-metrics</link>
-      <guid isPermaLink="false">2026-10-23-github-copilot-client-usage-metrics</guid>
-      <pubDate>Fri, 23 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can compare Copilot model use across IDEs and external tools, then use request and token counts to guide support and governance. Client labels reflect integration IDs, so verify them against your own identity and endpoint telemetry. What to do: Enable the Copilot usage metrics policy. Compare client labels with your own telemetry before using them for attribution or governance.</description>
-      <category>Production &amp; Business</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>AWS makes SageMaker AI training sessions generally available</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-22-aws-sagemaker-training-sessions</link>
-      <guid isPermaLink="false">2026-10-22-aws-sagemaker-training-sessions</guid>
-      <pubDate>Thu, 22 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can run custom loss functions, reward signals and multi-turn reinforcement-learning loops without operating GPU clusters. Check supported models and Regions before moving an experiment. What to do: Check supported models and Regions. Compare per-token charges with GPU job costs. Test recovery, checkpointing and model quality on your reward loop.</description>
-      <category>Model</category>
-      <category>AWS</category>
     </item>
   </channel>
 </rss>

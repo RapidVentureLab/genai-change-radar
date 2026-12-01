@@ -1,15 +1,29 @@
 {
-  "lastScan": "2026-11-30T16:24:18+01:00",
-  "publishedLastScan": 0,
-  "heldLastScan": 7,
+  "lastScan": "2026-12-01T23:35:26+01:00",
+  "publishedLastScan": 2,
+  "heldLastScan": 2,
   "factCheck": {
     "ran": true,
-    "checked": 7,
-    "supported": 7,
-    "unsupported": 0,
+    "checked": 4,
+    "supported": 2,
+    "unsupported": 2,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-01",
+      "title": "AWS adds pre-install screening for packages and MCP servers",
+      "reasons": [
+        "Fact check: Teams used manual review and existing package controls to assess supply-chain risk. | The source says package vetting by hand is hard to scale but does not state that teams used existing package controls."
+      ]
+    },
+    {
+      "day": "2026-12-01",
+      "title": "AWS makes AWS Assurance generally available",
+      "reasons": [
+        "Fact check: Teams lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks. | The sources describe the gap and AWS Assurance's response, but do not establish that no AWS service previously performed this specific continuous assessment."
+      ]
+    },
     {
       "day": "2026-11-30",
       "title": "Amazon SageMaker AI adds agent-guided model optimization",
@@ -64,21 +78,6 @@
       "title": "AWS adds Neptune Graph Sessions for agent workloads",
       "reasons": [
         "Fact check: The item says teams previously kept separate graphs running for conversations or tasks. | The sources say separate graphs fit agentic and per-user workloads, and that provisioned graphs remain available, but they do not say that teams kept such graphs running before this feature."
-      ]
-    },
-    {
-      "day": "2026-11-25",
-      "title": "LangChain earns ISO/IEC 42001 certification for LangSmith",
-      "reasons": [
-        "Fact check: The item says LangChain had not previously described this certification. | The source does not establish whether LangChain had described the certification before this page.",
-        "Fact check: The item says LangChain previously used LangSmith traces, evaluations, and agent permissions as governance evidence. | The source says these materials were audit evidence for the certification, but does not establish that they were described or used as governance evidence before that certification."
-      ]
-    },
-    {
-      "day": "2026-11-24",
-      "title": "OpenAI and Cisco release Shirudo for live Linux safeguards",
-      "reasons": [
-        "after: 37 words, limit 35"
       ]
     }
   ]

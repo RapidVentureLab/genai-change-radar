@@ -1,0 +1,65 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-01T22:37:08+00:00",
+  "items": [
+    {
+      "id": "2026-12-01-aws-continuum-software-supply-chain",
+      "title": "AWS adds pre-install screening for packages and MCP servers",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/"
+      ],
+      "problems": [
+        "Teams used manual review and existing package controls to assess supply-chain risk. | The source says package vetting by hand is hard to scale but does not state that teams used existing package controls."
+      ],
+      "notes": [
+        "The source explicitly states December 1, 2026.",
+        "The source states public preview in US East (N. Virginia), US West (Oregon), and Europe (Frankfurt)."
+      ]
+    },
+    {
+      "id": "2026-12-01-aws-assurance-ai-compliance-ga",
+      "title": "AWS makes AWS Assurance generally available",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+        "https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance/"
+      ],
+      "problems": [
+        "Teams lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks. | The sources describe the gap and AWS Assurance's response, but do not establish that no AWS service previously performed this specific continuous assessment."
+      ],
+      "notes": [
+        "The sources explicitly state December 1, 2026.",
+        "The sources state availability in US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Europe (Ireland)."
+      ]
+    },
+    {
+      "id": "2026-12-01-github-copilot-targeted-model-rules-retirement",
+      "title": "GitHub retires targeted Copilot model rules on 12 January",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+      ],
+      "problems": [],
+      "notes": [
+        "The source explicitly gives December 1, 2026 for the change and January 12, 2027 for migration and removal."
+      ]
+    },
+    {
+      "id": "2026-11-30-ibm-granite-vision-r2",
+      "title": "IBM releases Granite-Embedding-748M-Vision-R2",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2",
+        "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+        "https://arxiv.org/abs/2611.35217"
+      ],
+      "problems": [],
+      "notes": [
+        "The model card gives the release date as November 30, 2026.",
+        "The Hugging Face article also gives November 30, 2026.",
+        "The arXiv source gives a submission date of November 25, 2026 and does not contradict the November 30 release date."
+      ]
+    }
+  ]
+}

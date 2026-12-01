@@ -1,0 +1,92 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-01-aws-continuum-software-supply-chain",
+      "date": "2026-12-01",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "pre-install supply-chain screening",
+      "impact": "Incremental",
+      "title": "AWS adds pre-install screening for packages and MCP servers",
+      "whatChanged": "AWS launched AWS Continuum for software supply chain in public preview on 1 December. It checks open-source packages and MCP servers before installation and blocks items its behavioral detection engine identifies as malicious. Teams can connect it to developer workstations, build pipelines and AI coding agents. AWS charges per package evaluation.",
+      "whyCare": "You can check packages and MCP servers before workstations, pipelines or coding agents install them. AWS Continuum is in preview in three Regions, and each package evaluation adds cost.",
+      "before": "Teams used manual review and existing package controls to assess supply-chain risk. They could not run an AWS Continuum check on MCP servers before installation.",
+      "after": "Teams can use AWS Continuum across developer workstations, build pipelines and AI coding agents. It checks packages and MCP servers before installation.",
+      "learn": "Pilot blocking in a non-production workflow. Check supported Regions, package coverage, false-positive handling and per-evaluation pricing. Keep existing dependency and MCP review controls in place.",
+      "cloudPrimitives": [
+        "Compute",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Continuum for software supply chain",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/"
+        }
+      ],
+      "architectureImplication": "Add AWS Continuum screening to the software supply chain, alongside package policies, lockfiles and MCP permissions. Test approved packages and false positives before routing production agent workflows through it.",
+      "tradeoffs": [
+        "Preview coverage",
+        "False positives",
+        "Per-package charges"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "integration-standards",
+        "deployment"
+      ],
+      "heldReasons": [
+        "Fact check: Teams used manual review and existing package controls to assess supply-chain risk. | The source says package vetting by hand is hard to scale but does not state that teams used existing package controls."
+      ]
+    },
+    {
+      "id": "2026-12-01-aws-assurance-ai-compliance-ga",
+      "date": "2026-12-01",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "continuous compliance service",
+      "impact": "Incremental",
+      "title": "AWS makes AWS Assurance generally available",
+      "whatChanged": "AWS made AWS Assurance generally available on 1 December in five Regions: N. Virginia, Oregon, Sydney, Tokyo and Ireland. AWS Assurance discovers resources, collects evidence and maps it to more than 15 frameworks and 4,000 controls. It scans Bedrock AgentCore agents and provides an MCP server for audit data.",
+      "whyCare": "You can assess AgentCore agents alongside other AWS resources and route evidence into GRC, security or developer workflows. Check framework coverage and MCP permissions. Review findings and remediation suggestions before acting.",
+      "before": "Teams used periodic evidence gathering and custom tools. They lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks.",
+      "after": "AWS Assurance continuously discovers resources, collects technical evidence and maps evidence to controls. Teams can query audit readiness and assessment results through its MCP server.",
+      "learn": "Check Region availability, framework coverage and control applicability. Pilot AWS Assurance in your current evidence workflow. Scope MCP access and review AI-prioritized findings before using remediation suggestions.",
+      "cloudPrimitives": [
+        "Security",
+        "Identity",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Assurance general availability",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/"
+        },
+        {
+          "name": "AWS Security Blog - Announcing the general availability of AWS Assurance",
+          "url": "https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance/"
+        }
+      ],
+      "architectureImplication": "Use AWS Assurance as a compliance signal source for AWS resources and AgentCore workloads. Connect GRC workflows through scoped MCP access. Retain human review of evidence mappings, prioritized findings and suggested remediation.",
+      "tradeoffs": [
+        "AWS scope",
+        "Framework fit",
+        "Evidence access",
+        "MCP permissions"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "compliance",
+        "security-and-guardrails",
+        "integration-standards"
+      ],
+      "heldReasons": [
+        "Fact check: Teams lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks. | The sources describe the gap and AWS Assurance's response, but do not establish that no AWS service previously performed this specific continuous assessment."
+      ]
+    }
+  ]
+}
