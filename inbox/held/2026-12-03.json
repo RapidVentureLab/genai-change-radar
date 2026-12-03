@@ -1,0 +1,141 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-02-aws-code-change-risk-analysis-ga",
+      "date": "2026-12-02",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "production-aware code review",
+      "impact": "Step-change",
+      "title": "AWS makes production-aware code review generally available",
+      "whatChanged": "AWS made Code Change Risk Analysis generally available on 2 December. AWS Ops Agent compares changes with organization standards, cross-repository dependencies, production alarms and metrics, IAM and resource policies, and production data flows. Teams can choose static review or managed verification tests per branch.",
+      "whyCare": "You can find cross-repository and production risks before merge. Static review is faster and costs less. Verification takes more time and money, but reports fewer false positives.",
+      "before": "AWS Ops Agent's release readiness review remained in preview. No generally available service let teams choose static review or verification testing by branch.",
+      "after": "Teams can use Code Change Risk Analysis in all commercial Regions where AWS Ops Agent is available. Choose static or verification checks per branch and invoke reviews through chat, webhooks, custom agents or pull request automation.",
+      "learn": "Connect a test repository. Configure static reviews for quick feedback and verification on selected branches. Compare findings with current checks and budget for billed review tiers after 2 February 2027.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Ops Agent code change risk analysis is now generally available",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"
+        },
+        {
+          "name": "AWS Ops Agent User Guide - Code Change Risk Analysis",
+          "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-code-change-risk-analysis-index.html"
+        }
+      ],
+      "architectureImplication": "Place production-aware review before deployment. Use static checks for broad feedback and managed verification on higher-risk branches, then compare both with existing CI and policy checks.",
+      "tradeoffs": [
+        "Review depth",
+        "Latency",
+        "Cost",
+        "False positives"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "security-and-guardrails",
+        "observability-and-evals"
+      ],
+      "heldReasons": [
+        "Fact check: \"No generally available service let teams choose static review or verification testing by branch\" | The sources say this became generally available and describe review-depth choices, but they do not establish that no generally available service offering either choice existed before this release."
+      ]
+    },
+    {
+      "id": "2026-12-02-aws-ops-agent-cross-team-constellations",
+      "date": "2026-12-02",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "cross-team incident coordination",
+      "impact": "Step-change",
+      "title": "AWS Ops Agent coordinates agents across teams",
+      "whatChanged": "AWS added constellations to AWS Ops Agent for cross-team incidents on 2 December. A lead Agent Space acts as incident commander and engages member spaces. Teams keep skills, memories, capabilities and permissions separate while findings move between spaces in real time.",
+      "whyCare": "You can coordinate incidents across applications without merging team agent configurations or permissions. AWS Ops Agent offers a managed alternative to custom multi-agent orchestration and manual incident handoffs.",
+      "before": "Teams handled incidents with team-specific Ops Agent spaces, but cross-team response required escalations and handoffs.",
+      "after": "A lead Agent Space engages member spaces and shares findings in real time. Each team keeps control of its skills, memories, capabilities and permissions.",
+      "learn": "Map Agent Spaces to service ownership. Test incident routing and access boundaries across teams. Compare constellation handoffs with your incident commander and escalation workflow.",
+      "cloudPrimitives": [
+        "Networking",
+        "Security",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Ops Agent adds constellations for cross-team incident response",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/"
+        }
+      ],
+      "architectureImplication": "Use an incident-command layer to coordinate team-scoped agents. Keep tools and permissions with service owners, and verify shared findings before triggering fixes.",
+      "tradeoffs": [
+        "Access boundaries",
+        "Coordination overhead",
+        "Incident context"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "managed-vs-custom-agent-runtime",
+        "identity-and-permissions",
+        "agent-vs-workflow"
+      ],
+      "heldReasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    },
+    {
+      "id": "2026-12-02-openai-dots-business-enterprise-expansion",
+      "date": "2026-12-02",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "enterprise agent availability",
+      "impact": "Packaging / distribution",
+      "title": "OpenAI expands dots to more plans and workspaces",
+      "whatChanged": "On 2 December, OpenAI made dots available globally on Plus, Pro, Business Standard and Business Premium, expanded access in the EEA, UK and Switzerland, and enabled dots by default in Enterprise. Dots can use connected apps and the Salesforce plugin. Enterprise can try dots at no charge through 13 January 2027; billing starts on 14 January.",
+      "whyCare": "You can monitor tasks and prepare work across connected apps. Workspace admins control plugin access and write actions, while Salesforce applies its own permissions and approvals. Default-on rollout makes policy and pilot scope important.",
+      "before": "OpenAI limited dots to Pro, Business Premium and Enterprise beta in eligible markets, and Enterprise administrators had to enable the beta.",
+      "after": "Dots are enabled by default in Enterprise and reach more plans and regions. Connected apps supply context, and Salesforce workflows stage record updates for user approval.",
+      "learn": "Review workspace defaults and plugin permissions. Pilot Salesforce read and write actions with team-level approval rules. Evaluate the no-charge period before billing starts on 14 January 2027.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Bringing dots to more people in ChatGPT",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        },
+        {
+          "name": "OpenAI - Introducing dots",
+          "url": "https://openai.com/index/introducing-dots/"
+        }
+      ],
+      "architectureImplication": "Treat dots as persistent agents with connected-app access and workspace controls. Require human approval for consequential writes, and evaluate the system before the Enterprise trial ends.",
+      "tradeoffs": [
+        "Agent autonomy",
+        "App access",
+        "Approval overhead",
+        "Usage cost"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "managed-vs-custom-agent-runtime",
+        "identity-and-permissions",
+        "human-approval"
+      ],
+      "heldReasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    }
+  ]
+}

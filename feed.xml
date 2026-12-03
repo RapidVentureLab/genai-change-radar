@@ -6,7 +6,25 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 22:35:26 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 03:47:32 GMT</lastBuildDate>
+    <item>
+      <title>AWS previews isolated branching for Aurora PostgreSQL</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-02-aurora-postgresql-branching-preview</link>
+      <guid isPermaLink="false">2026-12-02-aurora-postgresql-branching-preview</guid>
+      <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can test migrations against production data without sharing a staging database. Aurora manages branch expiry, and inherited controls preserve encryption, IAM and data masking. What to do: Test branch creation and expiry with migration CI. Verify that inherited IAM, roles and masking match each test workload. Estimate compute and changed-data costs before increasing branch counts.</description>
+      <category>Data &amp; Knowledge</category>
+      <category>AWS</category>
+    </item>
+    <item>
+      <title>Mistral adds marking and detection for hosted AI output</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-02-mistral-output-marking</link>
+      <guid isPermaLink="false">2026-12-02-mistral-output-marking</guid>
+      <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can add provider-backed provenance checks for generated content without building every signal. Self-hosted deployments still need watermark keys and signing certificates. What to do: Check which output formats your workflow generates. Configure marking where policy requires it. Test detector reliability on short outputs. Protect self-hosted watermark keys and signing certificates.</description>
+      <category>Production &amp; Business</category>
+      <category>Other</category>
+    </item>
     <item>
       <title>GitHub retires targeted Copilot model rules on 12 January</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-01-github-copilot-targeted-model-rules-retirement</link>
@@ -451,24 +469,6 @@
       <category>Production &amp; Business</category>
       <category>AWS</category>
       <category>Open standards</category>
-    </item>
-    <item>
-      <title>GitHub lets organization apps authenticate Copilot SDK agents</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-27-github-copilot-sdk-server-auth</link>
-      <guid isPermaLink="false">2026-10-27-github-copilot-sdk-server-auth</guid>
-      <pubDate>Tue, 27 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can run Copilot SDK services without a human account token. Your organization can apply its model policies and spend controls, while app-level usage reports show attribution and owners can revoke access. What to do: Test app-owned identity in a non-production service. Scope the GitHub App to the needed organization, rotate one-hour installation tokens, and verify usage reporting and revocation.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>GitHub makes assisted permissions generally available across Copilot</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-26-github-copilot-assisted-permissions-ga</link>
-      <guid isPermaLink="false">2026-10-26-github-copilot-assisted-permissions-ga</guid>
-      <pubDate>Mon, 26 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can reduce routine approval prompts while keeping human review for requests the model does not classify as clearly safe. Admins can keep assisted mode available while blocking Allow All. What to do: Pilot assisted mode on representative developer tasks. Review which requests proceed without approval. Set an enterprise default and decide whether policy allows Allow All.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>GitHub</category>
     </item>
   </channel>
 </rss>

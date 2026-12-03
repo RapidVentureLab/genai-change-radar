@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-12-01T23:35:26+01:00",
+  "updatedAt": "2026-12-03T04:47:32+01:00",
   "mentalModel": {
     "layers": [
       {
@@ -5300,6 +5300,92 @@
       "decisions": [
         "rag-vs-long-context",
         "hosted-vs-open",
+        "deployment"
+      ]
+    },
+    {
+      "id": "2026-12-02-aurora-postgresql-branching-preview",
+      "date": "2026-12-02",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "database branching preview",
+      "impact": "Incremental",
+      "title": "AWS previews isolated branching for Aurora PostgreSQL",
+      "whatChanged": "AWS opened database branching in preview for Aurora PostgreSQL 17 and later in Ohio, Frankfurt and Mumbai on 2 December. Developers, agents and pull requests can use isolated copy-on-write branches with serverless compute that scales to zero. Customers pay for compute and changed data, while branches inherit encryption, IAM, database roles and data masking.",
+      "whyCare": "You can test migrations against production data without sharing a staging database. Aurora manages branch expiry, and inherited controls preserve encryption, IAM and data masking.",
+      "before": "Teams used shared staging environments, so parallel migration tests required coordination and could queue behind one another.",
+      "after": "Developers, agents and pull requests can use isolated branches. Aurora uses copy-on-write storage, scales compute to zero and removes branches after their time-to-live expires.",
+      "learn": "Test branch creation and expiry with migration CI. Verify that inherited IAM, roles and masking match each test workload. Estimate compute and changed-data costs before increasing branch counts.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - Database branching for Amazon Aurora PostgreSQL",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+        },
+        {
+          "name": "Amazon Aurora User Guide - Database branching",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html"
+        }
+      ],
+      "architectureImplication": "Treat each pull request database as an ephemeral test environment. Automate branch creation and expiry in CI, and verify data masking before agents gain access.",
+      "tradeoffs": [
+        "Region coverage",
+        "Branch lifecycle",
+        "Compute cost",
+        "Data access"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "security-and-guardrails",
+        "agent-vs-workflow"
+      ]
+    },
+    {
+      "id": "2026-12-02-mistral-output-marking",
+      "date": "2026-12-02",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "output provenance controls",
+      "impact": "Packaging / distribution",
+      "title": "Mistral adds marking and detection for hosted AI output",
+      "whatChanged": "Mistral made marking and detection available on Serverless deployments on 2 December. Vibe marks eligible outputs by default. Studio and API users can opt in to token watermarks and C2PA metadata on supported files. Detection is available through an API and public page.",
+      "whyCare": "Teams can add provider-backed provenance checks for generated content without building every signal. Self-hosted deployments still need watermark keys and signing certificates.",
+      "before": "Mistral released open-source watermarking components, but hosted Vibe, Studio and API customers lacked integrated output marking and detection.",
+      "after": "Vibe marks eligible outputs automatically. Serverless API and Studio calls can request marking. Supported files carry signed C2PA credentials, while text and audio use detectable watermarks.",
+      "learn": "Check which output formats your workflow generates. Configure marking where policy requires it. Test detector reliability on short outputs. Protect self-hosted watermark keys and signing certificates.",
+      "cloudPrimitives": [
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "Mistral - Content authenticity and detection tools for generative AI transparency",
+          "url": "https://mistral.ai/news/content-authenticity/"
+        },
+        {
+          "name": "Mistral Documentation - Output marking and detection",
+          "url": "https://docs.mistral.ai/resources/ai-act-output-marking"
+        }
+      ],
+      "architectureImplication": "Treat C2PA credentials and text or audio watermarks as separate signals. Preserve signed metadata through file processing, and plan for excluded output types and short-text detection limits.",
+      "tradeoffs": [
+        "Key management",
+        "False positives",
+        "Format coverage"
+      ],
+      "vendors": [
+        "Other"
+      ],
+      "decisions": [
+        "compliance",
+        "security-and-guardrails",
         "deployment"
       ]
     }

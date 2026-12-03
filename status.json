@@ -1,15 +1,36 @@
 {
-  "lastScan": "2026-12-01T23:35:26+01:00",
+  "lastScan": "2026-12-03T04:47:32+01:00",
   "publishedLastScan": 2,
-  "heldLastScan": 2,
+  "heldLastScan": 3,
   "factCheck": {
     "ran": true,
-    "checked": 4,
-    "supported": 2,
-    "unsupported": 2,
+    "checked": 5,
+    "supported": 4,
+    "unsupported": 1,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-03",
+      "title": "AWS makes production-aware code review generally available",
+      "reasons": [
+        "Fact check: \"No generally available service let teams choose static review or verification testing by branch\" | The sources say this became generally available and describe review-depth choices, but they do not establish that no generally available service offering either choice existed before this release."
+      ]
+    },
+    {
+      "day": "2026-12-03",
+      "title": "AWS Ops Agent coordinates agents across teams",
+      "reasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    },
+    {
+      "day": "2026-12-03",
+      "title": "OpenAI expands dots to more plans and workspaces",
+      "reasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    },
     {
       "day": "2026-12-01",
       "title": "AWS adds pre-install screening for packages and MCP servers",
@@ -57,27 +78,6 @@
       "title": "Mistral releases Mistral Multimodal Embed for media search",
       "reasons": [
         "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "IBM releases Granite Embedding Vision R2 for OCR-free retrieval",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "IBM releases Granite Docling V2 conversion models",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-28",
-      "title": "AWS adds Neptune Graph Sessions for agent workloads",
-      "reasons": [
-        "Fact check: The item says teams previously kept separate graphs running for conversations or tasks. | The sources say separate graphs fit agentic and per-user workloads, and that provisioned graphs remain available, but they do not say that teams kept such graphs running before this feature."
       ]
     }
   ]
