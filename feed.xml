@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Thu, 03 Dec 2026 03:47:32 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 05:11:22 GMT</lastBuildDate>
+    <item>
+      <title>Qwen releases Qwen4-35B-A3B as an open multimodal model</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-04-qwen4-35b-a3b</link>
+      <guid isPermaLink="false">2026-12-04-qwen4-35b-a3b</guid>
+      <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can assess a self-hosted option for long-context multimodal work under Apache 2.0. Check memory and serving cost against your workload. Test the 1M-token window on your inference stack. What to do: Benchmark it on your text, image and video tasks. Measure memory, throughput and quantized-model quality in your target engine. Test sensitive workloads before routing them to it.</description>
+      <category>Model</category>
+      <category>Open models</category>
+    </item>
     <item>
       <title>AWS previews isolated branching for Aurora PostgreSQL</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-02-aurora-postgresql-branching-preview</link>
@@ -14,6 +23,15 @@
       <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
       <description>You can test migrations against production data without sharing a staging database. Aurora manages branch expiry, and inherited controls preserve encryption, IAM and data masking. What to do: Test branch creation and expiry with migration CI. Verify that inherited IAM, roles and masking match each test workload. Estimate compute and changed-data costs before increasing branch counts.</description>
       <category>Data &amp; Knowledge</category>
+      <category>AWS</category>
+    </item>
+    <item>
+      <title>AWS makes Code Change Risk Analysis generally available</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-02-aws-ops-agent-code-change-risk-analysis</link>
+      <guid isPermaLink="false">2026-12-02-aws-ops-agent-code-change-risk-analysis</guid>
+      <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can compare code changes with production context and run deeper verification before deployment. Compare the findings with your current scanners, and budget for separate charges after 2 February 2027. What to do: Connect a pilot repository. Set static review for lower-risk branches and verification for main. Compare findings with your CI scanners. Estimate cost before AWS starts separate billing after 2 February 2027.</description>
+      <category>Production &amp; Business</category>
       <category>AWS</category>
     </item>
     <item>
@@ -450,25 +468,6 @@
       <description>Large container pulls can leave paid accelerators idle before work starts. You can use pre-indexed AWS Deep Learning Containers or index your ECR image with open-source tools. Job definitions stay the same. What to do: Benchmark large images on actual jobs. Index images in ECR with supported tools or use AWS's pre-indexed -soci tags. Test workloads that read many image files before training.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>AWS</category>
-    </item>
-    <item>
-      <title>LangChain adds browser use and asynchronous subagents to Managed Deep Agents</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-29-langchain-managed-deep-agents-v010</link>
-      <guid isPermaLink="false">2026-10-29-langchain-managed-deep-agents-v010</guid>
-      <pubDate>Thu, 29 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can support tasks on sites without APIs and long-running parallel work in one managed runtime. Session-scoped login reuse and human handoff add identity and security considerations. What to do: Use APIs where they cover the task. Test browser scope, login reuse and handoff before enabling production actions. Check trace visibility and async task completion and cancellation.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>LangChain</category>
-    </item>
-    <item>
-      <title>AWS Lambda exports durable-run telemetry and adds an MCP query server</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-28-aws-lambda-durable-execution-telemetry</link>
-      <guid isPermaLink="false">2026-10-28-aws-lambda-durable-execution-telemetry</guid>
-      <pubDate>Wed, 28 Oct 2026 06:00:00 GMT</pubDate>
-      <description>You can query a durable workflow across Lambda invocations without joining invocation logs and traces by hand. An MCP client can inspect records without writing queries for each data store. What to do: Choose a destination and retention plan for run records. Redact inputs and outputs before export. Give the MCP server read-only AWS credentials.</description>
-      <category>Production &amp; Business</category>
-      <category>AWS</category>
-      <category>Open standards</category>
     </item>
   </channel>
 </rss>

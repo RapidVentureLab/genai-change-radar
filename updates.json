@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-12-03T04:47:32+01:00",
+  "updatedAt": "2026-12-04T06:11:22+01:00",
   "mentalModel": {
     "layers": [
       {
@@ -5386,6 +5386,99 @@
       "decisions": [
         "compliance",
         "security-and-guardrails",
+        "deployment"
+      ]
+    },
+    {
+      "id": "2026-12-02-aws-ops-agent-code-change-risk-analysis",
+      "date": "2026-12-02",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "production-aware code risk analysis",
+      "impact": "Incremental",
+      "title": "AWS makes Code Change Risk Analysis generally available",
+      "whatChanged": "AWS made Code Change Risk Analysis generally available on 2 December in AWS Ops Agent. Ops Agent checks proposed changes against cross-repository dependencies, production metrics, alarms, IAM and resource policies, and data flows. Teams can choose static analysis or verification testing by branch. It reviews pull requests in GitHub and GitLab.",
+      "whyCare": "You can compare code changes with production context and run deeper verification before deployment. Compare the findings with your current scanners, and budget for separate charges after 2 February 2027.",
+      "before": "AWS offered release-readiness review in preview under its earlier name, but teams could not use Code Change Risk Analysis as a generally available pre-deployment review.",
+      "after": "AWS Ops Agent applies static analysis or verification testing by branch. It reports cross-repository, production, access-control and data-flow risks before deployment.",
+      "learn": "Connect a pilot repository. Set static review for lower-risk branches and verification for main. Compare findings with your CI scanners. Estimate cost before AWS starts separate billing after 2 February 2027.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Ops Agent code change risk analysis is now generally available",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"
+        },
+        {
+          "name": "AWS Ops Agent User Guide - Code Change Risk Analysis",
+          "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-code-change-risk-analysis-index.html"
+        }
+      ],
+      "architectureImplication": "Add production-aware agent review as an optional pre-deployment gate. Feed it repository relationships and production topology, choose review depth by branch, and keep required checks and approvals in the release path.",
+      "tradeoffs": [
+        "Repository indexing",
+        "Verification latency",
+        "False positives",
+        "Usage cost"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "security-and-guardrails",
+        "build-vs-buy"
+      ],
+      "action": {
+        "type": "pricing",
+        "by": "2027-02-02",
+        "what": "Review branch review usage and budget before separate billing starts."
+      }
+    },
+    {
+      "id": "2026-12-04-qwen4-35b-a3b",
+      "date": "2026-12-04",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "open-weight multimodal model",
+      "impact": "Step-change",
+      "title": "Qwen releases Qwen4-35B-A3B as an open multimodal model",
+      "whatChanged": "Qwen published Qwen4-35B-A3B on 4 December under Apache 2.0. The open-weight model accepts text, image and video. It offers a native 1,048,576-token context window and uses a sparse mixture-of-experts architecture. Hugging Face reports day-one support in Transformers, llama.cpp, vLLM and SGLang.",
+      "whyCare": "You can assess a self-hosted option for long-context multimodal work under Apache 2.0. Check memory and serving cost against your workload. Test the 1M-token window on your inference stack.",
+      "before": "Qwen had shown the Qwen4 architecture in a preview, but teams lacked an available Qwen4 checkpoint to self-host.",
+      "after": "Teams can download and serve the open checkpoint across supported inference engines. It accepts text, image and video input and has a native one-million-token context window.",
+      "learn": "Benchmark it on your text, image and video tasks. Measure memory, throughput and quantized-model quality in your target engine. Test sensitive workloads before routing them to it.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "Hugging Face Blog - Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "url": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "name": "Qwen - Qwen4-35B-A3B model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "architectureImplication": "Use Qwen4-35B-A3B as an open-weight option for local long-context video or image workloads. Compare GPU memory, tokenizer handling and throughput against hosted options before moving production traffic.",
+      "tradeoffs": [
+        "Checkpoint memory",
+        "Serving compatibility",
+        "Inference latency",
+        "License obligations"
+      ],
+      "vendors": [
+        "Open models"
+      ],
+      "decisions": [
+        "hosted-vs-open",
+        "model-selection",
         "deployment"
       ]
     }

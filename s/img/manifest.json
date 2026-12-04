@@ -125,5 +125,7 @@
   "2026-12-01-github-copilot-targeted-model-rules-retirement": "02f51f557249",
   "2026-11-30-ibm-granite-vision-r2": "096ffcf790a2",
   "2026-12-02-aurora-postgresql-branching-preview": "9d31c70cd3c3",
-  "2026-12-02-mistral-output-marking": "c3bc462b848c"
+  "2026-12-02-mistral-output-marking": "c3bc462b848c",
+  "2026-12-02-aws-ops-agent-code-change-risk-analysis": "e3b9918312ae",
+  "2026-12-04-qwen4-35b-a3b": "0c6a4d52c5ae"
 }
