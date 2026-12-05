@@ -1,0 +1,44 @@
+{
+  "scannedAt": "2026-12-05T14:17:13+01:00",
+  "updates": [
+    {
+      "id": "2026-12-04-github-copilot-user-pr-activity",
+      "date": "2026-12-04",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "per-user pull request activity",
+      "impact": "Incremental",
+      "title": "GitHub adds pull request activity to Copilot usage reports",
+      "whatChanged": "GitHub added a `pull_requests` object to user-level 1-day and 28-day Copilot usage reports for enterprises and organizations on 4 December. It counts pull requests created, reviewed and merged per user. It also includes fields for work involving Copilot cloud agent and Copilot code review.",
+      "whyCare": "You can compare Copilot use with pull request activity without joining separate API reports. The reports include only users active in Copilot that day. Pair activity counts with quality or defect measures before judging code impact.",
+      "before": "Aggregate enterprise, organization and repository reports showed pull request counts. User-level reports did not show per-user activity or Copilot-assisted breakdowns.",
+      "after": "User-level 1-day and 28-day reports show created, reviewed and merged counts. They also show subsets attributed to Copilot cloud agent or Copilot code review. Users appear only on days they use Copilot.",
+      "learn": "Compare user-level counts with aggregate totals before drawing conclusions. Account for the Copilot-active-user scope and the attribution rules for agent-created and code-reviewed pull requests.",
+      "cloudPrimitives": [
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Copilot usage metrics API adds user pull request activity",
+          "url": "https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
+        },
+        {
+          "name": "GitHub Docs - REST API endpoints for Copilot usage metrics",
+          "url": "https://docs.github.com/rest/copilot/copilot-usage-metrics"
+        }
+      ],
+      "architectureImplication": "Add the new fields to enterprise and organization reporting. Compare Copilot-active users and teams with code quality and defect metrics. Reconcile totals because user attribution and review counting differ between per-user and aggregate reports.",
+      "tradeoffs": [
+        "Copilot-active users only",
+        "User attribution differs from aggregate totals",
+        "Activity does not measure code quality"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "observability-and-evals"
+      ]
+    }
+  ]
+}

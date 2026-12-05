@@ -1,11 +1,11 @@
 {
-  "lastScan": "2026-12-04T06:11:22+01:00",
-  "publishedLastScan": 2,
+  "lastScan": "2026-12-05T14:17:13+01:00",
+  "publishedLastScan": 1,
   "heldLastScan": 0,
   "factCheck": {
     "ran": true,
-    "checked": 2,
-    "supported": 2,
+    "checked": 1,
+    "supported": 1,
     "unsupported": 0,
     "unverifiable": 0
   },

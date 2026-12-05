@@ -1,0 +1,20 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-05T13:18:14+00:00",
+  "items": [
+    {
+      "id": "2026-12-04-github-copilot-user-pr-activity",
+      "title": "GitHub adds pull request activity to Copilot usage reports",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+        "https://docs.github.com/rest/copilot/copilot-usage-metrics"
+      ],
+      "problems": [],
+      "notes": [
+        "The changelog gives December 4, 2026, matching the item's date.",
+        "The REST API documentation describes enterprise and organization user report endpoints but does not add any conflicting date or pull-request detail."
+      ]
+    }
+  ]
+}

@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 05:11:22 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 13:17:13 GMT</lastBuildDate>
+    <item>
+      <title>GitHub adds pull request activity to Copilot usage reports</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-04-github-copilot-user-pr-activity</link>
+      <guid isPermaLink="false">2026-12-04-github-copilot-user-pr-activity</guid>
+      <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can compare Copilot use with pull request activity without joining separate API reports. The reports include only users active in Copilot that day. Pair activity counts with quality or defect measures before judging code impact. What to do: Compare user-level counts with aggregate totals before drawing conclusions. Account for the Copilot-active-user scope and the attribution rules for agent-created and code-reviewed pull requests.</description>
+      <category>Production &amp; Business</category>
+      <category>GitHub</category>
+    </item>
     <item>
       <title>Qwen releases Qwen4-35B-A3B as an open multimodal model</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-04-qwen4-35b-a3b</link>
@@ -459,15 +468,6 @@
       <category>Agent &amp; Infrastructure</category>
       <category>AWS</category>
       <category>OpenAI</category>
-    </item>
-    <item>
-      <title>AWS starts SageMaker jobs from SOCI-indexed images in seconds</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-29-aws-sagemaker-soci-images</link>
-      <guid isPermaLink="false">2026-10-29-aws-sagemaker-soci-images</guid>
-      <pubDate>Thu, 29 Oct 2026 06:00:00 GMT</pubDate>
-      <description>Large container pulls can leave paid accelerators idle before work starts. You can use pre-indexed AWS Deep Learning Containers or index your ECR image with open-source tools. Job definitions stay the same. What to do: Benchmark large images on actual jobs. Index images in ECR with supported tools or use AWS's pre-indexed -soci tags. Test workloads that read many image files before training.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
     </item>
   </channel>
 </rss>

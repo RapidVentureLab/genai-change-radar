@@ -127,5 +127,6 @@
   "2026-12-02-aurora-postgresql-branching-preview": "9d31c70cd3c3",
   "2026-12-02-mistral-output-marking": "c3bc462b848c",
   "2026-12-02-aws-ops-agent-code-change-risk-analysis": "e3b9918312ae",
-  "2026-12-04-qwen4-35b-a3b": "0c6a4d52c5ae"
+  "2026-12-04-qwen4-35b-a3b": "0c6a4d52c5ae",
+  "2026-12-04-github-copilot-user-pr-activity": "0fed251d4396"
 }
