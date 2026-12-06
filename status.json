@@ -1,15 +1,22 @@
 {
-  "lastScan": "2026-12-05T14:17:13+01:00",
-  "publishedLastScan": 1,
-  "heldLastScan": 0,
+  "lastScan": "2026-12-06T14:24:58+01:00",
+  "publishedLastScan": 0,
+  "heldLastScan": 1,
   "factCheck": {
     "ran": true,
     "checked": 1,
-    "supported": 1,
-    "unsupported": 0,
+    "supported": 0,
+    "unsupported": 1,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-06",
+      "title": "AWS adds Z.AI GLM 5.4 to Amazon Bedrock",
+      "reasons": [
+        "Fact check: The item says Bedrock previously offered Z.AI models through GLM 5.3. | The sources say nothing that Bedrock previously offered GLM 5.3."
+      ]
+    },
     {
       "day": "2026-12-03",
       "title": "AWS makes production-aware code review generally available",
@@ -69,13 +76,6 @@
     {
       "day": "2026-11-30",
       "title": "AWS adds 88 CloudFormation safeguards for agent deployments",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "Mistral releases Mistral Multimodal Embed for media search",
       "reasons": [
         "action: must be an object"
       ]

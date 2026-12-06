@@ -1,0 +1,55 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-04-aws-bedrock-glm-5-4",
+      "date": "2026-12-04",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "managed model availability",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds Z.AI GLM 5.4 to Amazon Bedrock",
+      "whatChanged": "Amazon Bedrock made Z.AI's GLM 5.4 available to eligible enterprise customers on 4 December 2026. It accepts text with a 1M-token context and up to 128K output tokens, and offers low, high or highest reasoning effort. Teams call it through US or global cross-Region inference profiles.",
+      "whyCare": "Teams using Bedrock can evaluate Z.AI's 1M-context model without another cloud provider. Bedrock excludes image input and in-Region requests. Mistral Cloud offers image input on EU endpoints.",
+      "before": "Bedrock offered Z.AI models through GLM 5.3. Mistral Cloud made GLM 5.4 available on 2 December.",
+      "after": "Eligible customers can call the text-only model through Bedrock's Invoke, Converse, Chat Completions and Responses APIs using US or global cross-Region profiles. It supports a 1M-token context and 128K output tokens.",
+      "learn": "Compare Bedrock cross-Region routing, text-only input and reasoning settings with GLM 5.3 and Mistral Cloud. Check account eligibility and supported Regions before moving workloads.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+        },
+        {
+          "name": "Amazon Bedrock User Guide - GLM 5.4 model card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html"
+        },
+        {
+          "name": "Mistral - GLM-5.4 is now available on Mistral Cloud",
+          "url": "https://mistral.ai/news/glm-5-4/"
+        }
+      ],
+      "architectureImplication": "Use Bedrock for GLM 5.4 when Bedrock APIs and controls meet your needs. Requests use US or global cross-Region inference. The model accepts text only. Compare Mistral Cloud's EU endpoints and image input if those constraints matter.",
+      "tradeoffs": [
+        "Cross-Region inference only",
+        "Text-only input",
+        "Eligible customers only"
+      ],
+      "vendors": [
+        "AWS",
+        "Open models"
+      ],
+      "decisions": [
+        "model-selection",
+        "deployment",
+        "hosted-vs-open"
+      ],
+      "heldReasons": [
+        "Fact check: The item says Bedrock previously offered Z.AI models through GLM 5.3. | The sources say nothing that Bedrock previously offered GLM 5.3."
+      ]
+    }
+  ]
+}

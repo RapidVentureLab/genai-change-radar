@@ -1,0 +1,23 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-06T13:26:38+00:00",
+  "items": [
+    {
+      "id": "2026-12-04-aws-bedrock-glm-5-4",
+      "title": "AWS adds Z.AI GLM 5.4 to Amazon Bedrock",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+        "https://mistral.ai/news/glm-5-4/"
+      ],
+      "problems": [
+        "The item says Bedrock previously offered Z.AI models through GLM 5.3. | The sources say nothing that Bedrock previously offered GLM 5.3."
+      ],
+      "notes": [
+        "AWS gives December 4, 2026 as both the post date and model launch date.",
+        "Mistral gives December 2, 2026 for GLM-5.4 availability on Mistral Cloud."
+      ]
+    }
+  ]
+}
