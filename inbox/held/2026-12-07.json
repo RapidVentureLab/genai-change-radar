@@ -1,0 +1,58 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-05-frontier-model-crypto-disclosure",
+      "date": "2026-12-05",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "model security disclosure",
+      "impact": "Incremental",
+      "title": "OpenAI and Anthropic report cryptographic weaknesses found in model testing",
+      "whatChanged": "On 5 December, OpenAI and Anthropic said researchers separately found pre-existing weaknesses in internet cryptography while testing unreleased models. They said the findings do not affect NIST post-quantum standards and pose no immediate public threat. Both companies are bringing their own migration forward to the first half of 2027, with critical systems finishing earlier.",
+      "whyCare": "You can use the disclosure to review PQC readiness and frontier-model testing controls. The vendors withheld technical details and say the findings pose no immediate public threat.",
+      "before": "The vendors' 2 December joint statement backed faster PQC adoption but did not identify their model-testing findings or migration timeline.",
+      "after": "OpenAI and Anthropic report that testing unreleased models surfaced existing cryptographic weaknesses. They say the findings do not affect NIST PQC standards and target the first half of 2027 for their own migrations.",
+      "learn": "Review your PQC migration plan against NIST standards. Check access controls for teams that test frontier models on cryptographic tasks. The companies have not published their methods.",
+      "cloudPrimitives": [
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Joint statement on recent advances in cryptography",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        },
+        {
+          "name": "Anthropic - Joint statement on recent advances in cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "name": "OpenAI - Joint statement on transition to post-quantum cryptography",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+        },
+        {
+          "name": "CISA - Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        }
+      ],
+      "architectureImplication": "Treat post-quantum readiness and frontier-model access controls as linked security workstreams. Keep cryptographic changes aligned with NIST standards, which the companies say these findings do not affect.",
+      "tradeoffs": [
+        "Security",
+        "Control",
+        "Compliance"
+      ],
+      "vendors": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "compliance"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    }
+  ]
+}

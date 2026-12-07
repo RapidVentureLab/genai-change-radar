@@ -1,0 +1,22 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-07T15:13:26+00:00",
+  "items": [
+    {
+      "id": "2026-12-05-frontier-model-crypto-disclosure",
+      "title": "OpenAI and Anthropic report cryptographic weaknesses found in model testing",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+        "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+      ],
+      "problems": [],
+      "notes": [
+        "OpenAI and CISA give December 5 and December 2, 2026 respectively; the item's December 5 date matches the primary December 5 disclosure.",
+        "The 2 December source supported accelerated post-quantum migration but did not contain the later model-testing findings or migration deadline."
+      ]
+    }
+  ]
+}

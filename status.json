@@ -1,15 +1,22 @@
 {
-  "lastScan": "2026-12-06T14:24:58+01:00",
+  "lastScan": "2026-12-07T16:11:35+01:00",
   "publishedLastScan": 0,
   "heldLastScan": 1,
   "factCheck": {
     "ran": true,
     "checked": 1,
-    "supported": 0,
-    "unsupported": 1,
+    "supported": 1,
+    "unsupported": 0,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-07",
+      "title": "OpenAI and Anthropic report cryptographic weaknesses found in model testing",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
     {
       "day": "2026-12-06",
       "title": "AWS adds Z.AI GLM 5.4 to Amazon Bedrock",
@@ -69,13 +76,6 @@
     {
       "day": "2026-11-30",
       "title": "AWS Glue Data Catalog adds AI asset search and lineage",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "AWS adds 88 CloudFormation safeguards for agent deployments",
       "reasons": [
         "action: must be an object"
       ]
