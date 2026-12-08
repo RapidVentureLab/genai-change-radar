@@ -1,0 +1,28 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-08T13:09:56+00:00",
+  "items": [
+    {
+      "id": "2026-12-07-aws-sagemaker-hyperpod-studio-ops",
+      "title": "AWS adds HyperPod workload controls to SageMaker Studio",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/"
+      ],
+      "problems": [
+        "whyCare says a shared queue can standardize submissions across a cluster | The source says the queue lists pending workloads and allows priority changes; it does not say the queue standardizes submissions."
+      ],
+      "notes": []
+    },
+    {
+      "id": "2026-12-08-huggingface-post-quantum-ssh",
+      "title": "Hugging Face rotates SSH keys and rejects old RSA signatures",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://huggingface.co/blog/ssh-post-quantum"
+      ],
+      "problems": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-07-aws-sagemaker-hyperpod-studio-ops",
+      "date": "2026-12-07",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "studio workload management",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds HyperPod workload controls to SageMaker Studio",
+      "whatChanged": "On 7 December, AWS added form-based PyTorch and Ray training submission, model deployment and workload views to SageMaker Studio for EKS-orchestrated SageMaker HyperPod clusters. Studio shows YAML previews, reusable compute presets, task priority, metrics, Kubernetes events and CloudWatch logs. Teams still need the HyperPod operators and observability add-ons installed.",
+      "whyCare": "You can submit and diagnose HyperPod workloads without switching among kubectl, Grafana and CloudWatch. Reusable compute presets and a shared queue can also standardize submissions across a cluster.",
+      "before": "Teams submitted EKS-backed HyperPod training jobs and deployments with Kubernetes manifests and kubectl. They checked workload logs and metrics across Amazon CloudWatch and Amazon Managed Grafana.",
+      "after": "Teams can submit PyTorch or Ray jobs and deploy models through Studio forms. They can then check workload status, Kubernetes events, metrics and CloudWatch logs in one place.",
+      "learn": "Check whether your cluster has the required training, inference, Ray, governance and observability add-ons. Test the Studio forms against your existing manifests, namespaces and ownership controls.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/"
+        }
+      ],
+      "architectureImplication": "SageMaker Studio becomes a control surface for EKS HyperPod workloads. Kubernetes operators and add-ons continue to provide execution and monitoring. Align namespace, ownership and permission rules with cluster policy.",
+      "tradeoffs": [
+        "Setup prerequisites",
+        "Kubernetes access",
+        "Control surface"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "observability-and-evals"
+      ],
+      "heldReasons": [
+        "Fact check: whyCare says a shared queue can standardize submissions across a cluster | The source says the queue lists pending workloads and allows priority changes; it does not say the queue standardizes submissions."
+      ]
+    }
+  ]
+}

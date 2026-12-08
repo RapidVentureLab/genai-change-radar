@@ -1,0 +1,47 @@
+{
+  "scannedAt": "2026-12-08T14:07:35+01:00",
+  "updates": [
+    {
+      "id": "2026-12-08-huggingface-post-quantum-ssh",
+      "date": "2026-12-08",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "post-quantum SSH keys",
+      "impact": "Incremental",
+      "title": "Hugging Face rotates SSH keys and rejects old RSA signatures",
+      "whatChanged": "Hugging Face announced on 8 December that it will rotate SSH host keys for hf.co, ssh.hf.space and ssh.hf.jobs at 09:00 UTC on 9 December. The endpoints support the hybrid mlkem768x25519-sha256 key exchange, and accounts can add ssh-mldsa44-ed25519 keys. The servers will reject SHA-1 ssh-rsa signatures after rotation.",
+      "whyCare": "You can lose SSH access at cutover if your CI, containers or deployment scripts pin Hugging Face host keys and you do not install the new keys. Older clients that force SHA-1 RSA signatures also fail.",
+      "before": "SSH users pinned Hugging Face's current host keys in known_hosts. The service had already added the hybrid post-quantum key exchange on 3 December.",
+      "after": "Clients can verify the new host keys after the rotation. Hugging Face rejects DSA keys and SHA-1 RSA signatures, while Ed25519, ECDSA and RSA keys signed with SHA-2 continue to work.",
+      "learn": "Add the published host keys beside the old entries before 9 December. Keep StrictHostKeyChecking=yes in CI, then remove the old entries after rotation. Replace DSA credentials and check older clients for SHA-2 signature support.",
+      "cloudPrimitives": [
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "Hugging Face Blog - Post-quantum SSH on the Hub",
+          "url": "https://huggingface.co/blog/ssh-post-quantum"
+        }
+      ],
+      "architectureImplication": "SSH-based CI and model artifact workflows need a controlled host-key rollover. Pin the vendor-published fingerprints and keep HTTPS-based Hub clients outside the change.",
+      "tradeoffs": [
+        "Host-key rollover",
+        "Client compatibility",
+        "Post-quantum SSH support"
+      ],
+      "vendors": [
+        "Other"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "deployment"
+      ],
+      "action": {
+        "type": "security",
+        "by": "2026-12-09",
+        "what": "Add the new Hugging Face SSH host keys to pinned known_hosts files before the rotation."
+      }
+    }
+  ]
+}

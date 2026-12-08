@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 15:11:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 13:07:35 GMT</lastBuildDate>
+    <item>
+      <title>Hugging Face rotates SSH keys and rejects old RSA signatures</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-08-huggingface-post-quantum-ssh</link>
+      <guid isPermaLink="false">2026-12-08-huggingface-post-quantum-ssh</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can lose SSH access at cutover if your CI, containers or deployment scripts pin Hugging Face host keys and you do not install the new keys. Older clients that force SHA-1 RSA signatures also fail. What to do: Add the published host keys beside the old entries before 9 December. Keep StrictHostKeyChecking=yes in CI, then remove the old entries after rotation. Replace DSA credentials and check older clients for SHA-2 signature support.</description>
+      <category>Agent &amp; Infrastructure</category>
+      <category>Other</category>
+    </item>
     <item>
       <title>GitHub adds pull request activity to Copilot usage reports</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-04-github-copilot-user-pr-activity</link>
@@ -458,16 +467,6 @@
       <category>Agent &amp; Infrastructure</category>
       <category>Microsoft</category>
       <category>Open standards</category>
-    </item>
-    <item>
-      <title>AWS adds OpenAI GPT-5.6 Terra and Luna to Bedrock in GovCloud</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-10-30-aws-bedrock-openai-govcloud</link>
-      <guid isPermaLink="false">2026-10-30-aws-bedrock-openai-govcloud</guid>
-      <pubDate>Fri, 30 Oct 2026 06:00:00 GMT</pubDate>
-      <description>GovCloud teams can use OpenAI's API formats with Bedrock's account-level logging, metrics and billing controls. Cross-region routing adds capacity and redundancy while maintaining US data sovereignty. What to do: Compare Bedrock-hosted GPT with direct OpenAI APIs and other Bedrock models. Test API compatibility, cross-region data controls, logging and spend attribution before moving regulated workloads.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
-      <category>OpenAI</category>
     </item>
   </channel>
 </rss>
