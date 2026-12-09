@@ -6,7 +6,7 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 13:07:35 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 17:54:21 GMT</lastBuildDate>
     <item>
       <title>Hugging Face rotates SSH keys and rejects old RSA signatures</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-08-huggingface-post-quantum-ssh</link>

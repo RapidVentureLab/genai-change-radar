@@ -1,15 +1,22 @@
 {
-  "lastScan": "2026-12-08T14:07:35+01:00",
-  "publishedLastScan": 1,
+  "lastScan": "2026-12-09T18:54:21+01:00",
+  "publishedLastScan": 0,
   "heldLastScan": 1,
   "factCheck": {
     "ran": true,
-    "checked": 2,
+    "checked": 1,
     "supported": 1,
-    "unsupported": 1,
+    "unsupported": 0,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-09",
+      "title": "AWS adds Strands Box to AgentCore with gateway-held credentials",
+      "reasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    },
     {
       "day": "2026-12-08",
       "title": "AWS adds HyperPod workload controls to SageMaker Studio",
@@ -69,13 +76,6 @@
     {
       "day": "2026-11-30",
       "title": "Amazon SageMaker AI adds agent-guided model optimization",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "Amazon OpenSearch Service adds trillion-vector storage",
       "reasons": [
         "action: must be an object"
       ]

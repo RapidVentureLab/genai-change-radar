@@ -1,0 +1,55 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-08-aws-agentcore-strands-box",
+      "date": "2026-12-08",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "managed sandbox integration",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds Strands Box to AgentCore with gateway-held credentials",
+      "whatChanged": "AWS documents an AgentCore CLI path to deploy Strands Box agents in per-session AgentCore microVMs. Box applies Dogwood policies to file, command, HTTP and MCP calls. AgentCore Gateway keeps tool credentials outside each microVM and adds them to allowed requests. Teams can add a private VPC.",
+      "whyCare": "You can apply the same policy-governed sandbox locally and in production while keeping tool secrets outside the agent's microVM. Test policies and sandbox and gateway routes.",
+      "before": "Strands Box ran agents in policy-controlled sandboxes locally and on Linux hosts, but teams packaged Box and connected AWS resources themselves for AgentCore cloud deployment.",
+      "after": "The AgentCore CLI now scaffolds Box and gateway configuration. Each agent runs in a Box inside a per-session microVM. The gateway routes allowed tool calls while holding credentials.",
+      "learn": "Compare the generated Dogwood policy with your tool and network rules. Test that denied paths and egress fail closed, and verify credentials remain in AgentCore Gateway. Estimate VPC charges before enabling the private-VPC template.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+          "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/"
+        },
+        {
+          "name": "AWS Documentation - Amazon Bedrock AgentCore runtime",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+        },
+        {
+          "name": "Strands Agents - Strands Box: The Big Picture",
+          "url": "https://strandsagents.com/blog/strands-box-the-big-picture/"
+        }
+      ],
+      "architectureImplication": "Policy-enforced file and network restrictions now sit inside the agent sandbox, while an external credential gateway routes tool calls. Keep the private VPC as a separate network boundary and inspect Box decisions in CloudWatch.",
+      "tradeoffs": [
+        "Policy authoring",
+        "Runtime compatibility",
+        "VPC cost",
+        "Gateway dependency"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "managed-vs-custom-agent-runtime",
+        "identity-and-permissions",
+        "security-and-guardrails"
+      ],
+      "heldReasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    }
+  ]
+}
