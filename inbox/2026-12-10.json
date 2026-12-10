@@ -1,0 +1,47 @@
+{
+  "scannedAt": "2026-12-10T20:38:05+01:00",
+  "updates": [
+    {
+      "id": "2026-12-10-aws-sagemaker-glue-catalog-integration",
+      "date": "2026-12-10",
+      "layer": "Data & Knowledge",
+      "kind": "signal",
+      "changeType": "cataloged AI asset lineage",
+      "impact": "Incremental",
+      "title": "AWS catalogs SageMaker AI assets with Glue and AWS Context",
+      "whatChanged": "AWS announced opt-in integration on 10 December that registers SageMaker AI models, feature groups, evaluators and datasets in AWS Glue Data Catalog. OpenLineage-compatible lineage links assets to source data. AWS Context adds search by business meaning through an MCP endpoint under existing IAM permissions.",
+      "whyCare": "Teams can find approved models, datasets and evaluations beside source data, then trace how each model was built. MCP search can expose catalog metadata to connected agents while IAM gates access.",
+      "before": "SageMaker AI assets sat outside Glue's data catalog. Teams assembled source lineage, business context and permissions across services.",
+      "after": "SageMaker AI registers supported assets in Glue and adds lineage links. Users search them in Studio or query catalog metadata through AWS Context and MCP.",
+      "learn": "Opt in for a test account. Check supported asset types, lineage coverage, metadata permissions and federated catalog behavior before you use the catalog as an audit source.",
+      "cloudPrimitives": [
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Amazon SageMaker AI integrates with AWS Glue Data Catalog and AWS Context",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/"
+        },
+        {
+          "name": "AWS SageMaker AI User Guide - Catalog your AI and data assets",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/catalog-assets.html"
+        }
+      ],
+      "architectureImplication": "Use Glue as a shared metadata layer for AI assets and source data. Keep IAM as the access boundary. Verify lineage completeness before using catalog records for audit or reuse.",
+      "tradeoffs": [
+        "Opt-in and AWS account scope",
+        "Metadata visibility depends on IAM",
+        "Lineage depends on emitted events"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "identity-and-permissions",
+        "integration-standards",
+        "build-vs-buy"
+      ]
+    }
+  ]
+}

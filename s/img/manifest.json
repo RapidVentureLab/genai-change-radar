@@ -129,5 +129,6 @@
   "2026-12-02-aws-ops-agent-code-change-risk-analysis": "e3b9918312ae",
   "2026-12-04-qwen4-35b-a3b": "0c6a4d52c5ae",
   "2026-12-04-github-copilot-user-pr-activity": "0fed251d4396",
-  "2026-12-08-huggingface-post-quantum-ssh": "ee92ea228ac3"
+  "2026-12-08-huggingface-post-quantum-ssh": "ee92ea228ac3",
+  "2026-12-10-aws-sagemaker-glue-catalog-integration": "96b3238bc988"
 }

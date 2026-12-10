@@ -1,15 +1,22 @@
 {
-  "lastScan": "2026-12-09T18:54:21+01:00",
-  "publishedLastScan": 0,
+  "lastScan": "2026-12-10T20:38:05+01:00",
+  "publishedLastScan": 1,
   "heldLastScan": 1,
   "factCheck": {
     "ran": true,
-    "checked": 1,
-    "supported": 1,
+    "checked": 2,
+    "supported": 2,
     "unsupported": 0,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-10",
+      "title": "AWS adds persistent agent failure tracking to AgentCore",
+      "reasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    },
     {
       "day": "2026-12-09",
       "title": "AWS adds Strands Box to AgentCore with gateway-held credentials",
@@ -71,13 +78,6 @@
       "title": "AWS makes AWS Assurance generally available",
       "reasons": [
         "Fact check: Teams lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks. | The sources describe the gap and AWS Assurance's response, but do not establish that no AWS service previously performed this specific continuous assessment."
-      ]
-    },
-    {
-      "day": "2026-11-30",
-      "title": "Amazon SageMaker AI adds agent-guided model optimization",
-      "reasons": [
-        "action: must be an object"
       ]
     }
   ]

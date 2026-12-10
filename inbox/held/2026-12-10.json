@@ -1,0 +1,44 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-10-aws-agentcore-continuous-insights",
+      "date": "2026-12-10",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "persistent failure analysis",
+      "impact": "Incremental",
+      "title": "AWS adds persistent agent failure tracking to AgentCore",
+      "whatChanged": "AWS launched Continuous Insights for Amazon Bedrock AgentCore on 10 December. The feature tracks failure patterns across sessions scored by the Failure Analysis evaluator and keeps each insight in a persistent catalog. Each insight has a stable ID and name, affected-session counts, sample traces, root causes and suggested fixes. AWS says it adds no charge at launch.",
+      "whyCare": "You can see whether a prompt, tool or model change reduces recurring failures without matching findings across evaluation batches. The feature depends on AgentCore online evaluation and an enabled insight store.",
+      "before": "AgentCore batch insights analyzed batches separately. Teams matched changing names and IDs to track the same failure across releases.",
+      "after": "Continuous Insights adds each evaluated session's failures to existing patterns. It creates a new insight when a recurring pattern emerges.",
+      "learn": "Add the Failure Analysis evaluator to online evaluation. Enable the Agent Insight Store in each account and Region where you want persistent tracking. Compare counts and sample sessions before and after agent changes.",
+      "cloudPrimitives": [
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+          "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/"
+        }
+      ],
+      "architectureImplication": "Use stable failure insights as a release-quality signal alongside task success and latency. Keep the evaluator and insight store in the same AWS boundary. Verify whether their grouping matches your incident taxonomy.",
+      "tradeoffs": [
+        "AWS-specific evaluator and APIs",
+        "Requires online evaluation",
+        "Failure grouping needs human review"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "observability-and-evals",
+        "managed-vs-custom-agent-runtime"
+      ],
+      "heldReasons": [
+        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
+      ]
+    }
+  ]
+}
