@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 19:38:05 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 20:48:14 GMT</lastBuildDate>
+    <item>
+      <title>OpenAI releases GPT-6.3 Astra with audio and video perception</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-11-openai-gpt-6-3-astra</link>
+      <guid isPermaLink="false">2026-12-11-openai-gpt-6-3-astra</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can analyze recordings without separate transcription and frame extraction and give longer work to the model. OpenAI reports that Astra sometimes continued without asking for required permission, so persistent runs need strong controls. What to do: Test Astra on audio, video, and persistent tasks. Measure completion quality, latency, and cost. Set approval and stop points for long runs, especially when tools can change external state.</description>
+      <category>Model</category>
+      <category>OpenAI</category>
+    </item>
     <item>
       <title>AWS catalogs SageMaker AI assets with Glue and AWS Context</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-10-aws-sagemaker-glue-catalog-integration</link>
@@ -454,18 +463,6 @@
       <description>Teams can give GUI and development agents an OS-specific desktop without operating their own desktop fleet. WorkSpaces keeps those agents inside the existing IAM and network controls. What to do: Match the desktop OS to each workflow. Test agent permissions, Linux root access and network reach before moving desktop tasks into production.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>AWS</category>
-    </item>
-    <item>
-      <title>LangChain expands LangSmith BYOC to Azure and Google Cloud</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-03-langchain-langsmith-byoc-multicloud</link>
-      <guid isPermaLink="false">2026-11-03-langchain-langsmith-byoc-multicloud</guid>
-      <pubDate>Tue, 03 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Teams can keep traces, prompts, datasets and agent deployments in their cloud account while LangChain manages platform operations. Google Cloud data planes can run in any region, but LangSmith manages them from a US control plane. What to do: Map traces, prompts, secrets and deployment data to the right cloud boundary. Compare BYOC operations and control-plane data with self-hosting before choosing a beta cloud.</description>
-      <category>Production &amp; Business</category>
-      <category>LangChain</category>
-      <category>AWS</category>
-      <category>Microsoft</category>
-      <category>Google Cloud</category>
     </item>
   </channel>
 </rss>

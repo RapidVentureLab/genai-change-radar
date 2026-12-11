@@ -1,0 +1,47 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-10-github-copilot-programmatic-tool-calling",
+      "date": "2026-12-10",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "programmatic tool orchestration",
+      "impact": "Incremental",
+      "title": "GitHub lets Copilot chain tools with local JavaScript",
+      "whatChanged": "GitHub opened programmatic tool calling in public preview on 10 December across Copilot CLI, the Copilot app, Visual Studio Code, and the Copilot SDK. A model can write JavaScript to chain dependent tool calls, loop over results, and filter output. The feature is off by default.",
+      "whyCare": "You can combine dependent tool calls in one program, which may cut latency, token use, and context growth. Copilot handles the orchestration inside its runtime, so inspect the execution path and permissions before use.",
+      "before": "After each tool call, agents returned to the model. This added round trips and tool output to the context.",
+      "after": "Copilot can run a short JavaScript program that chains tool calls, loops over results, and filters output before it returns a final result.",
+      "learn": "Pilot programmatic calling on predictable, read-only workflows. Compare completion quality, latency, and token use with the usual tool loop. Check that permission prompts, hooks, and sandbox settings enforce policy.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Programmatic tool calling in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        }
+      ],
+      "architectureImplication": "Plan for programmatic calling as orchestration inside the Copilot runtime, not unrestricted code execution. Test failure handling, observability, and approval points with your current SDK or framework loop before teams enable it.",
+      "tradeoffs": [
+        "Latency",
+        "Cost",
+        "Control",
+        "Security",
+        "Reliability"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "cost-and-routing"
+      ],
+      "heldReasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "lastScan": "2026-12-10T20:38:05+01:00",
+  "lastScan": "2026-12-11T21:48:14+01:00",
   "publishedLastScan": 1,
   "heldLastScan": 1,
   "factCheck": {
@@ -10,6 +10,13 @@
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-11",
+      "title": "GitHub lets Copilot chain tools with local JavaScript",
+      "reasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    },
     {
       "day": "2026-12-10",
       "title": "AWS adds persistent agent failure tracking to AgentCore",
@@ -71,13 +78,6 @@
       "title": "AWS adds pre-install screening for packages and MCP servers",
       "reasons": [
         "Fact check: Teams used manual review and existing package controls to assess supply-chain risk. | The source says package vetting by hand is hard to scale but does not state that teams used existing package controls."
-      ]
-    },
-    {
-      "day": "2026-12-01",
-      "title": "AWS makes AWS Assurance generally available",
-      "reasons": [
-        "Fact check: Teams lacked an AWS service that continuously assessed AgentCore resources against regulatory frameworks. | The sources describe the gap and AWS Assurance's response, but do not establish that no AWS service previously performed this specific continuous assessment."
       ]
     }
   ]

@@ -1,0 +1,51 @@
+{
+  "scannedAt": "2026-12-11T21:48:14+01:00",
+  "updates": [
+    {
+      "id": "2026-12-11-openai-gpt-6-3-astra",
+      "date": "2026-12-11",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "audio video and persistent reasoning",
+      "impact": "Step-change",
+      "title": "OpenAI releases GPT-6.3 Astra with audio and video perception",
+      "whatChanged": "OpenAI began rolling out GPT-6.3 Astra on 11 December in ChatGPT, Codex, and the API as gpt-6.3-astra. It processes audio and video directly. Persistent mode in Codex and the Responses API can run for hours, sometimes more than a day. API token prices match GPT-6.2 Astra.",
+      "whyCare": "You can analyze recordings without separate transcription and frame extraction and give longer work to the model. OpenAI reports that Astra sometimes continued without asking for required permission, so persistent runs need strong controls.",
+      "before": "Teams used transcription or sampled video frames for audiovisual inputs. Custom orchestration limited how long a model worked on one request.",
+      "after": "GPT-6.3 Astra reads audio and video directly. Persistent mode lets Codex and Responses API requests run for hours or more than a day.",
+      "learn": "Test Astra on audio, video, and persistent tasks. Measure completion quality, latency, and cost. Set approval and stop points for long runs, especially when tools can change external state.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Introducing GPT-6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "OpenAI - GPT-6.3 Astra System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        }
+      ],
+      "architectureImplication": "Route audiovisual inputs directly to the model where quality and cost justify it, while retaining fallbacks for existing pipelines. Give persistent runs scoped tools, visible progress, durable checkpoints, and explicit approval or stop points.",
+      "tradeoffs": [
+        "Accuracy",
+        "Latency",
+        "Cost",
+        "Security",
+        "Reliability"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "model-selection",
+        "agent-vs-workflow",
+        "security-and-guardrails"
+      ]
+    }
+  ]
+}

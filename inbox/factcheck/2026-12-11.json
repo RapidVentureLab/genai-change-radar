@@ -1,0 +1,33 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-11T20:49:55+00:00",
+  "items": [
+    {
+      "id": "2026-12-11-openai-gpt-6-3-astra",
+      "title": "OpenAI releases GPT-6.3 Astra with audio and video perception",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra"
+      ],
+      "problems": [],
+      "notes": [
+        "Both OpenAI sources place the announcement and release on December 11, 2026.",
+        "The item has no action field or action deadline to verify."
+      ]
+    },
+    {
+      "id": "2026-12-10-github-copilot-programmatic-tool-calling",
+      "title": "GitHub lets Copilot chain tools with local JavaScript",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+      ],
+      "problems": [],
+      "notes": [
+        "The GitHub source gives December 10, 2026 as the release date.",
+        "The item has no action field or action deadline to verify."
+      ]
+    }
+  ]
+}
