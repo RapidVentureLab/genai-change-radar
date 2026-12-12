@@ -1,0 +1,19 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-12T19:36:38+00:00",
+  "items": [
+    {
+      "id": "2026-12-12-langchain-robin-model-routing",
+      "title": "LangChain cuts Robin cost 42% with model routing",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://www.langchain.com/blog/second-frontier-of-intelligence"
+      ],
+      "problems": [],
+      "notes": [
+        "The source gives December 12, 2026 as the publication date.",
+        "The item has no action field."
+      ]
+    }
+  ]
+}

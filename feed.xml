@@ -6,7 +6,18 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 20:48:14 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 19:35:10 GMT</lastBuildDate>
+    <item>
+      <title>LangChain cuts Robin cost 42% with model routing</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-12-langchain-robin-model-routing</link>
+      <guid isPermaLink="false">2026-12-12-langchain-robin-model-routing</guid>
+      <pubDate>Sat, 12 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can test whether a small classifier reserves frontier-model calls for open-ended work. LangChain's result depends on its traffic and evaluations, so measure completion and user friction on your own traces before adopting the split. What to do: Build evaluations from production traces. Score completion and user friction, then compare cost by task difficulty. Check for quality gaps that current evaluations miss before expanding the route.</description>
+      <category>Production &amp; Business</category>
+      <category>LangChain</category>
+      <category>Anthropic</category>
+      <category>OpenAI</category>
+    </item>
     <item>
       <title>OpenAI releases GPT-6.3 Astra with audio and video perception</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-11-openai-gpt-6-3-astra</link>
@@ -452,15 +463,6 @@
       <guid isPermaLink="false">2026-11-04-aws-quick-smart-approvals</guid>
       <pubDate>Wed, 04 Nov 2026 06:00:00 GMT</pubDate>
       <description>Your Quick agents can finish routine multi-step tasks without repeated approval prompts, while connector policies still reserve consequential actions for a person. The classifier can err, so keep mandatory approvals in policy and audit a pilot. What to do: Pilot Smart Approvals with a defined workflow. Require human review through connector permissions for actions that must never be auto-approved. Audit sample approvals in CloudTrail before expanding access.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
-    </item>
-    <item>
-      <title>AWS adds Linux and Windows 11 desktops for AI agents</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-03-aws-workspaces-agent-desktops</link>
-      <guid isPermaLink="false">2026-11-03-aws-workspaces-agent-desktops</guid>
-      <pubDate>Tue, 03 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Teams can give GUI and development agents an OS-specific desktop without operating their own desktop fleet. WorkSpaces keeps those agents inside the existing IAM and network controls. What to do: Match the desktop OS to each workflow. Test agent permissions, Linux root access and network reach before moving desktop tasks into production.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>AWS</category>
     </item>

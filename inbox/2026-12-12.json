@@ -1,0 +1,45 @@
+{
+  "scannedAt": "2026-12-12T20:35:10+01:00",
+  "updates": [
+    {
+      "id": "2026-12-12-langchain-robin-model-routing",
+      "date": "2026-12-12",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "outcome-based model routing",
+      "impact": "Incremental",
+      "title": "LangChain cuts Robin cost 42% with model routing",
+      "whatChanged": "In a 12 December report, LangChain says Robin routes open-ended requests to Claude Opus 5.5 and well-defined requests to GPT-6.1 Sol. Jev chooses from the first user message. Live traffic sent 70% of threads to Sol. Average cost fell from $1.94 to $1.13 per thread, with no meaningful change in completion, user friction or merged pull requests.",
+      "whyCare": "You can test whether a small classifier reserves frontier-model calls for open-ended work. LangChain's result depends on its traffic and evaluations, so measure completion and user friction on your own traces before adopting the split.",
+      "before": "Robin sent most requests to frontier models such as Claude Opus 5.5, regardless of task complexity.",
+      "after": "A Jev classifier routes open-ended requests to Opus 5.5 and well-defined requests to GPT-6.1 Sol. It sends 70% of threads to Sol.",
+      "learn": "Build evaluations from production traces. Score completion and user friction, then compare cost by task difficulty. Check for quality gaps that current evaluations miss before expanding the route.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "LangChain - What It Actually Takes to Build on the Second Frontier of Intelligence",
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence"
+        }
+      ],
+      "architectureImplication": "Route once from the user's first message. Use a classifier to reserve the frontier model for open-ended tasks. Keep completion and friction evaluations in the loop; task completion alone did not reveal where the stronger model helped.",
+      "tradeoffs": [
+        "Cost",
+        "Evaluation coverage",
+        "Model dependence"
+      ],
+      "vendors": [
+        "LangChain",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "decisions": [
+        "cost-and-routing",
+        "observability-and-evals",
+        "model-selection"
+      ]
+    }
+  ]
+}
