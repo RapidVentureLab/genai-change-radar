@@ -1,15 +1,23 @@
 {
-  "lastScan": "2026-12-12T20:35:10+01:00",
-  "publishedLastScan": 1,
-  "heldLastScan": 0,
+  "lastScan": "2026-12-13T20:01:32+01:00",
+  "publishedLastScan": 0,
+  "heldLastScan": 1,
   "factCheck": {
     "ran": true,
     "checked": 1,
-    "supported": 1,
-    "unsupported": 0,
+    "supported": 0,
+    "unsupported": 1,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-13",
+      "title": "GitHub adds decision models to Copilot CLI and SDK",
+      "reasons": [
+        "Fact check: The item says teams previously used hosted classifiers for decision and scoring calls | The source says such calls were needed but does not say teams previously used hosted classifiers.",
+        "Fact check: The item lists OpenAI as a vendor | The source does not identify OpenAI as a vendor."
+      ]
+    },
     {
       "day": "2026-12-11",
       "title": "GitHub lets Copilot chain tools with local JavaScript",
@@ -71,13 +79,6 @@
       "title": "OpenAI expands dots to more plans and workspaces",
       "reasons": [
         "decisions: unknown value \"managed-vs-custom-agent-runtime\""
-      ]
-    },
-    {
-      "day": "2026-12-01",
-      "title": "AWS adds pre-install screening for packages and MCP servers",
-      "reasons": [
-        "Fact check: Teams used manual review and existing package controls to assess supply-chain risk. | The source says package vetting by hand is hard to scale but does not state that teams used existing package controls."
       ]
     }
   ]

@@ -1,0 +1,48 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-12-github-copilot-decision-models",
+      "date": "2026-12-12",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "public preview decision models",
+      "impact": "Incremental",
+      "title": "GitHub adds decision models to Copilot CLI and SDK",
+      "whatChanged": "GitHub opened programmatic decision models in public preview on 12 December across the Copilot SDK and clients. The SDK's `decisions.ask` RPC batches up to 32 yes-no, multiple-choice, or scoring questions over shared context. The CLI's `--decision` option returns text or JSONL for scripts and workflows. Models include `gpt-6-luna-decisions` and `microsoft-decision-1-1`.",
+      "whyCare": "You can move routing, triage, and scoring outside a full chat turn, then call them from scripts and Copilot SDK agents. Compare the preview with Google's Gemini decision API, lightweight classifiers, or LangChain's Jev router, and test accuracy and latency on your own traces.",
+      "before": "Teams used chat turns or hosted classifiers for decision and scoring calls in Copilot-driven workflows.",
+      "after": "Copilot CLI and SDK call decision models for structured choices, batched questions, and probability outputs.",
+      "learn": "Prototype one narrow routing or triage task. Compare decision outputs with your classifier and chat prompt. Measure error rates, latency, and price, then keep human review for high-impact choices.",
+      "cloudPrimitives": [
+        "Compute"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Decision models in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+        }
+      ],
+      "architectureImplication": "Add decision models as a fast classifier layer in agent and workflow graphs. Batch questions that share context through the SDK, or call the CLI option from automation. Keep routing thresholds, fallbacks, and audit logs outside the model so teams can change providers.",
+      "tradeoffs": [
+        "Public preview",
+        "Model availability",
+        "Classification errors",
+        "Probability calibration"
+      ],
+      "vendors": [
+        "GitHub",
+        "OpenAI",
+        "Microsoft"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "cost-and-routing",
+        "model-selection"
+      ],
+      "heldReasons": [
+        "Fact check: The item says teams previously used hosted classifiers for decision and scoring calls | The source says such calls were needed but does not say teams previously used hosted classifiers.",
+        "Fact check: The item lists OpenAI as a vendor | The source does not identify OpenAI as a vendor."
+      ]
+    }
+  ]
+}

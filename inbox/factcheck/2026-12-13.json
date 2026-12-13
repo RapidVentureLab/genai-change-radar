@@ -1,0 +1,22 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-13T19:02:47+00:00",
+  "items": [
+    {
+      "id": "2026-12-12-github-copilot-decision-models",
+      "title": "GitHub adds decision models to Copilot CLI and SDK",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+      ],
+      "problems": [
+        "The item says teams previously used hosted classifiers for decision and scoring calls | The source says such calls were needed but does not say teams previously used hosted classifiers.",
+        "The item lists OpenAI as a vendor | The source does not identify OpenAI as a vendor."
+      ],
+      "notes": [
+        "The source confirms December 12, 2026 as the publication date.",
+        "The source gives no action deadline."
+      ]
+    }
+  ]
+}
