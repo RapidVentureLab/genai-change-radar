@@ -1,0 +1,42 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-14T20:48:45+00:00",
+  "items": [
+    {
+      "id": "2026-12-14-openai-skydive-desktop-computer-use",
+      "title": "OpenAI brings Skydive desktop control to ChatGPT",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://openai.com/index/meet-skydive/"
+      ],
+      "problems": [],
+      "notes": [
+        "The source gives the full announcement date of December 14, 2026."
+      ]
+    },
+    {
+      "id": "2026-12-14-langchain-langsmith-chat-persistent-agent",
+      "title": "LangChain adds persistent agents to LangSmith Chat",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
+      ],
+      "problems": [],
+      "notes": [
+        "The source gives the full publication date of December 14, 2026."
+      ]
+    },
+    {
+      "id": "2026-12-12-github-copilot-decision-models",
+      "title": "GitHub previews decision models in Copilot",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+      ],
+      "problems": [],
+      "notes": [
+        "The source gives the full release date of December 12, 2026."
+      ]
+    }
+  ]
+}

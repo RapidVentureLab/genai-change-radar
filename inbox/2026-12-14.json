@@ -1,0 +1,44 @@
+{
+  "scannedAt": "2026-12-14T21:47:17+01:00",
+  "updates": [
+    {
+      "id": "2026-12-14-langchain-langsmith-chat-persistent-agent",
+      "date": "2026-12-14",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "persistent observability agent",
+      "impact": "Incremental",
+      "title": "LangChain adds persistent agents to LangSmith Chat",
+      "whatChanged": "LangChain says it unified LangSmith Chat with LangSmith Engine. Users can ask it to analyze production traces, build evaluators and datasets, create monitors and alerts, and run scheduled checks. In Slack, each turn and scheduled job uses the requesting person's LangSmith permissions. The agent can use sandboxed compute, subagents and MCP tools.",
+      "whyCare": "Teams can move agent analysis from one-off trace questions to recurring work. LangChain ties each Slack user's identity to lookups and schedules instead of using a shared bot credential.",
+      "before": "LangSmith Chat answered one-off questions about agent traces. It was less suited to ongoing, goal-based analysis or shared Slack work.",
+      "after": "LangSmith Chat uses LangSmith Engine to analyze traces, build evaluations, schedule checks and investigate in Slack under each user's permissions.",
+      "learn": "Compare the managed runtime with a custom scheduled-evaluation loop. Test outcome and trajectory checks on production-like traces. Verify that users, Slack threads and scheduled jobs retain least-privilege access.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "LangChain - How we rebuilt LangSmith Chat into a persistent agent",
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
+        }
+      ],
+      "architectureImplication": "A production-trace agent can build evaluations and recommend changes in an existing observability platform. Scope each conversation and scheduled run to the requesting identity. Retain human review for changes to production agents.",
+      "tradeoffs": [
+        "Managed-runtime dependence",
+        "Identity integration",
+        "Evaluation quality"
+      ],
+      "vendors": [
+        "LangChain"
+      ],
+      "decisions": [
+        "managed-vs-custom-runtime",
+        "observability-and-evals",
+        "identity-and-permissions"
+      ]
+    }
+  ]
+}

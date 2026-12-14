@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 19:01:32 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 20:47:17 GMT</lastBuildDate>
+    <item>
+      <title>LangChain adds persistent agents to LangSmith Chat</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-14-langchain-langsmith-chat-persistent-agent</link>
+      <guid isPermaLink="false">2026-12-14-langchain-langsmith-chat-persistent-agent</guid>
+      <pubDate>Mon, 14 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can move agent analysis from one-off trace questions to recurring work. LangChain ties each Slack user's identity to lookups and schedules instead of using a shared bot credential. What to do: Compare the managed runtime with a custom scheduled-evaluation loop. Test outcome and trajectory checks on production-like traces. Verify that users, Slack threads and scheduled jobs retain least-privilege access.</description>
+      <category>Application &amp; Workflow</category>
+      <category>LangChain</category>
+    </item>
     <item>
       <title>LangChain cuts Robin cost 42% with model routing</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-12-langchain-robin-model-routing</link>
@@ -456,15 +465,6 @@
       <description>Studio brings agents, workflows and apps into one build-and-run platform with deployment choices. Compare that bundle with AgentCore, LangSmith and Temporal-based deployments against your data and operations needs. What to do: Test a workflow and managed agent against your data boundaries. Compare Studio's preview limits, execution model and operational controls with AgentCore, LangSmith BYOC and Temporal before you standardize.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>Other</category>
-    </item>
-    <item>
-      <title>AWS adds Smart Approvals to Amazon Quick</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-04-aws-quick-smart-approvals</link>
-      <guid isPermaLink="false">2026-11-04-aws-quick-smart-approvals</guid>
-      <pubDate>Wed, 04 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Your Quick agents can finish routine multi-step tasks without repeated approval prompts, while connector policies still reserve consequential actions for a person. The classifier can err, so keep mandatory approvals in policy and audit a pilot. What to do: Pilot Smart Approvals with a defined workflow. Require human review through connector permissions for actions that must never be auto-approved. Audit sample approvals in CloudTrail before expanding access.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
     </item>
   </channel>
 </rss>

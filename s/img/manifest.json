@@ -132,5 +132,6 @@
   "2026-12-08-huggingface-post-quantum-ssh": "ee92ea228ac3",
   "2026-12-10-aws-sagemaker-glue-catalog-integration": "96b3238bc988",
   "2026-12-11-openai-gpt-6-3-astra": "7608c2c89383",
-  "2026-12-12-langchain-robin-model-routing": "1517cd4f443b"
+  "2026-12-12-langchain-robin-model-routing": "1517cd4f443b",
+  "2026-12-14-langchain-langsmith-chat-persistent-agent": "4377b3e4969d"
 }

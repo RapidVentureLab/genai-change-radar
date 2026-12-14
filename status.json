@@ -1,15 +1,29 @@
 {
-  "lastScan": "2026-12-13T20:01:32+01:00",
-  "publishedLastScan": 0,
-  "heldLastScan": 1,
+  "lastScan": "2026-12-14T21:47:17+01:00",
+  "publishedLastScan": 1,
+  "heldLastScan": 2,
   "factCheck": {
     "ran": true,
-    "checked": 1,
-    "supported": 0,
-    "unsupported": 1,
+    "checked": 3,
+    "supported": 3,
+    "unsupported": 0,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-14",
+      "title": "OpenAI brings Skydive desktop control to ChatGPT",
+      "reasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    },
+    {
+      "day": "2026-12-14",
+      "title": "GitHub previews decision models in Copilot",
+      "reasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    },
     {
       "day": "2026-12-13",
       "title": "GitHub adds decision models to Copilot CLI and SDK",
@@ -65,20 +79,6 @@
       "title": "AWS makes production-aware code review generally available",
       "reasons": [
         "Fact check: \"No generally available service let teams choose static review or verification testing by branch\" | The sources say this became generally available and describe review-depth choices, but they do not establish that no generally available service offering either choice existed before this release."
-      ]
-    },
-    {
-      "day": "2026-12-03",
-      "title": "AWS Ops Agent coordinates agents across teams",
-      "reasons": [
-        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
-      ]
-    },
-    {
-      "day": "2026-12-03",
-      "title": "OpenAI expands dots to more plans and workspaces",
-      "reasons": [
-        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
       ]
     }
   ]

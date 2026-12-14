@@ -1,0 +1,88 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-14-openai-skydive-desktop-computer-use",
+      "date": "2026-12-14",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "streaming desktop control",
+      "impact": "Step-change",
+      "title": "OpenAI brings Skydive desktop control to ChatGPT",
+      "whatChanged": "OpenAI released Skydive for macOS on 14 December to Pro users outside the EEA, UK and Switzerland, plus Business Premium users worldwide. It streams video and audio, and people can interrupt it. OpenAI reports about 2 minutes per OSWorld task versus 11 minutes with existing computer use. Safety checks may retain text summaries and action logs if they flag concerns.",
+      "whyCare": "Screen streaming removes screenshot round trips, and live control lets people intervene. Compare Skydive with API-based automation or screenshot loops. It remains a plan-bound macOS feature, and OpenAI reports its own benchmark.",
+      "before": "ChatGPT computer use took screenshots, waited for model decisions, then took another screenshot after each action.",
+      "after": "Skydive sends continuous desktop video and audio to the model. Users can interrupt it, and Skydive pauses for approval on some sensitive actions.",
+      "learn": "Test Skydive on workflows that rely on visual desktop control. Check plan, region, weekly usage limits and approval pauses before assigning sensitive tasks.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        }
+      ],
+      "architectureImplication": "A continuous visual stream can shorten desktop-agent feedback loops. Keep human interruption and explicit review for irreversible actions. The rollout covers macOS ChatGPT plans, not a general computer-use API.",
+      "tradeoffs": [
+        "Plan and region limits",
+        "Shared usage limits",
+        "Sensitive action risk",
+        "Desktop app dependency"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "human-approval",
+        "security-and-guardrails"
+      ],
+      "heldReasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    },
+    {
+      "id": "2026-12-12-github-copilot-decision-models",
+      "date": "2026-12-12",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "structured decision models",
+      "impact": "Incremental",
+      "title": "GitHub previews decision models in Copilot",
+      "whatChanged": "On 12 December, GitHub opened decision models in public preview across Copilot plans through the Copilot SDK and headless CLI. The SDK's `decisions.ask` handles up to 32 yes-or-no, multiple-choice or scoring questions with answer probabilities in one request. The CLI's `--decision` option returns concise text or JSONL.",
+      "whyCare": "Agents can make bounded routing or classification decisions through a structured interface. They do not need to ask for a full chat response and parse free text. The preview gives teams a path to try this within Copilot automation.",
+      "before": "Automation used ordinary chat calls or its own classifier and output parsing for bounded decisions.",
+      "after": "Copilot's SDK and CLI offer public-preview calls for structured decisions with probabilities. The SDK accepts up to 32 questions over shared context in one request.",
+      "learn": "Test classification quality and calibration on your workflows. Compare latency and cost with your existing classifier. GitHub has not published cost or accuracy results.",
+      "cloudPrimitives": [
+        "Compute",
+        "API"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Decision models in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+        }
+      ],
+      "architectureImplication": "Use a decision model for bounded classification and routing. Enforce permissions and business rules in deterministic code. Treat returned probabilities as model output, not authorization.",
+      "tradeoffs": [
+        "Preview availability",
+        "Model calibration",
+        "Copilot dependence"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "model-selection",
+        "cost-and-routing"
+      ],
+      "heldReasons": [
+        "architectureImplication: uses \", not ...\" contrast framing"
+      ]
+    }
+  ]
+}
