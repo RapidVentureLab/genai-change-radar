@@ -6,7 +6,25 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 20:47:17 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:21:38 GMT</lastBuildDate>
+    <item>
+      <title>AWS adds guardrail effects to AgentCore policies</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-aws-agentcore-guardrail-effects</link>
+      <guid isPermaLink="false">2026-12-15-aws-agentcore-guardrail-effects</guid>
+      <pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can mask sensitive data and check content at the agent policy boundary instead of adding each check to every tool. Regional availability and streaming behavior limit where each rule fits. What to do: Compare AgentCore policy checks with application guardrails and third-party providers. Check regional support, supported model APIs and permitted content before an interrupt stops a stream.</description>
+      <category>Agent &amp; Infrastructure</category>
+      <category>AWS</category>
+    </item>
+    <item>
+      <title>GitHub makes Adaptive the default for Copilot code review</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-github-copilot-adaptive-review-default</link>
+      <guid isPermaLink="false">2026-12-15-github-copilot-adaptive-review-default</guid>
+      <pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Repositories without an explicit review level may use more AI credits because Adaptive can choose Max within the configured ceiling. GitHub estimates $10 per Max review, compared with $1.50 for Balanced. What to do: Review enterprise and repository ceilings. Set Balanced explicitly to keep the current default, then estimate AI Credits for automatic reviews before 14 January.</description>
+      <category>Production &amp; Business</category>
+      <category>GitHub</category>
+    </item>
     <item>
       <title>LangChain adds persistent agents to LangSmith Chat</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-14-langchain-langsmith-chat-persistent-agent</link>
@@ -447,24 +465,6 @@
       <description>You can track whether developers act on Copilot's review feedback and compare comment types and customizations. Treat these as measures of feedback uptake; they do not prove that code quality improved. What to do: Calculate addressed rates alongside human change requests. Review the merge-day counting and access rules before comparing repositories.</description>
       <category>Production &amp; Business</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>LangChain adds async subagents to Deep Agents</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-05-langchain-async-subagents</link>
-      <guid isPermaLink="false">2026-11-05-langchain-async-subagents</guid>
-      <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Your supervisor can stay responsive while agents handle long tasks in parallel. You can steer or cancel work mid-run, but you must manage concurrency, task state and approval paths. What to do: Prototype async tasks with realistic runtimes. Test notifications, cancellation, approval waits and failure handling before you use them in production.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>LangChain</category>
-    </item>
-    <item>
-      <title>Mistral expands Studio with managed agents, workflows and apps</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-05-mistral-studio-managed-agents</link>
-      <guid isPermaLink="false">2026-11-05-mistral-studio-managed-agents</guid>
-      <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Studio brings agents, workflows and apps into one build-and-run platform with deployment choices. Compare that bundle with AgentCore, LangSmith and Temporal-based deployments against your data and operations needs. What to do: Test a workflow and managed agent against your data boundaries. Compare Studio's preview limits, execution model and operational controls with AgentCore, LangSmith BYOC and Temporal before you standardize.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>Other</category>
     </item>
   </channel>
 </rss>

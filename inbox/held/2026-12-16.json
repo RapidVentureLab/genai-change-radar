@@ -1,0 +1,149 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-15-aws-sagemaker-live-quality-monitoring",
+      "date": "2026-12-15",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "live quality monitoring",
+      "impact": "Incremental",
+      "title": "AWS adds live quality monitoring to SageMaker AI",
+      "whatChanged": "AWS added generative AI online model monitoring to SageMaker AI on 15 December. It samples live request-response traces as often as every five minutes and scores them against configurable criteria. Teams can use an LLM judge, a custom prompt or a Lambda scorer, then send per-trace results and pass rates to CloudWatch.",
+      "whyCare": "Teams can detect answer-quality regressions after launch and compare a cheaper shadow model on the same captured requests. The monitor adds an online signal alongside latency and error metrics, while judges need calibrated criteria and trace data needs protection.",
+      "before": "Teams used offline test sets, custom scoring jobs or manual review to find quality regressions in production. Latency and HTTP success metrics could miss poor answers.",
+      "after": "A scheduled monitor scores sampled live traces against evaluation criteria and reports per-trace results and pass rates to CloudWatch. Teams can compare endpoint variants and save failed traces for model-tuning datasets.",
+      "learn": "Enable trace capture only for workloads whose prompts and outputs you can retain safely. Calibrate criteria against human review, then shadow-test models before changing production.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Generative AI online model monitoring in SageMaker AI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
+        },
+        {
+          "name": "Amazon SageMaker AI Documentation - Generative AI model monitoring",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html"
+        }
+      ],
+      "architectureImplication": "Add trace capture, versioned evaluation criteria and monitoring configuration to the inference path. Use CloudWatch alarms for quality drops, and keep retention, encryption and access controls around captured prompts and answers.",
+      "tradeoffs": [
+        "Region coverage",
+        "Trace privacy",
+        "Judge quality",
+        "Evaluation cost"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "observability-and-evals",
+        "model-selection",
+        "cost-and-routing"
+      ],
+      "heldReasons": [
+        "Fact check: The `before` field says teams used custom scoring jobs or manual review for quality regressions; the sources do not state that these were established prior practices."
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-cloud-sandbox-workbench",
+      "date": "2026-12-15",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "connected cloud agent workbench",
+      "impact": "Incremental",
+      "title": "GitHub adds private network access to Copilot cloud sandboxes",
+      "whatChanged": "GitHub added cloud-session controls on 15 December: file browsing, terminal access, private port forwarding and Tailscale connections to private networks. Teams can scope Tailscale access with grants and store the auth key in repository or organization secrets. Copilot can also use the sandbox desktop and browser through computer use.",
+      "whyCare": "Teams can test apps and reach private registries or staging services from hosted agent sessions without recreating their environment locally. Network access creates a credential and egress boundary to govern.",
+      "before": "Teams ran Copilot cloud sessions in hosted Linux sandboxes, then used local checkouts or separate test environments to inspect work and reach internal systems.",
+      "after": "Teams can inspect the sandbox, run commands, preview apps through private URLs and connect Copilot sessions to selected Tailscale resources.",
+      "learn": "Scope Tailscale grants to required services. Store auth keys as organization or repository secrets, then test access boundaries and private URL sharing before broad rollout.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - New ways to build and test with Copilot in the cloud",
+          "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+        },
+        {
+          "name": "GitHub Changelog - Copilot supports computer use in cloud sessions",
+          "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+        },
+        {
+          "name": "GitHub Documentation - About cloud sandboxes for GitHub Copilot",
+          "url": "https://docs.github.com/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes"
+        }
+      ],
+      "architectureImplication": "Treat the sandbox as an agent runtime with optional private-network access. Define allowed destinations, secret ownership and review controls separately from each repository's local developer environment.",
+      "tradeoffs": [
+        "Network exposure",
+        "Secret lifecycle",
+        "Cloud runtime dependence",
+        "Rollout timing"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "deployment",
+        "identity-and-permissions",
+        "security-and-guardrails"
+      ],
+      "heldReasons": [
+        "Fact check: The `before` field says teams used separate test environments and local checkouts to reach internal systems; the sources mention avoiding those steps but do not establish them as the stated prior workflow."
+      ]
+    },
+    {
+      "id": "2026-12-14-openai-skydive-desktop-computer-use",
+      "date": "2026-12-14",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "real-time desktop computer use",
+      "impact": "Packaging / distribution",
+      "title": "OpenAI adds live desktop control in Skydive",
+      "whatChanged": "OpenAI launched Skydive in the ChatGPT desktop app for macOS on 14 December. It streams live desktop video and audio to the model, supports voice and cursor control, and pauses for review before some sensitive actions. OpenAI reports similar task accuracy to its earlier computer-use feature and fivefold faster task completion in its OSWorld test.",
+      "whyCare": "Teams can trial local GUI automation for apps without APIs or MCP servers. The Mac-only rollout and ChatGPT plan limits constrain standardization, while continuous screen context raises endpoint and data-retention questions.",
+      "before": "Teams used screenshot-action computer-use loops, browser automation or app-specific APIs to operate desktop software.",
+      "after": "Skydive reads a live screen stream, acts through mouse and keyboard, and lets people interrupt it. OpenAI says it does not retain screen video or microphone audio.",
+      "learn": "Pilot on non-sensitive Mac apps. Check which ChatGPT plan covers each user, and review how OpenAI handles transcripts, screen summaries and flagged action records. Measure task success and intervention rates against your current automation.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "name": "OpenAI Deployment Safety - GPT-6.1 Terra Skydive appendix",
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+        }
+      ],
+      "architectureImplication": "Skydive runs as a local desktop agent. Gate access to business apps, review text retention and interruption behavior, and compare it with cloud sandboxes or UI-level APIs before standardizing.",
+      "tradeoffs": [
+        "Mac availability",
+        "Subscription limits",
+        "Screen context",
+        "Task reliability"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "deployment",
+        "security-and-guardrails"
+      ],
+      "heldReasons": [
+        "Fact check: The `before` field says teams used browser automation or app-specific APIs for desktop software; the Skydive sources support screenshot-action loops but do not establish those other prior methods as the item's stated baseline."
+      ]
+    }
+  ]
+}

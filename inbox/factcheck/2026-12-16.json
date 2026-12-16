@@ -1,0 +1,83 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-16T00:23:13+00:00",
+  "items": [
+    {
+      "id": "2026-12-15-aws-sagemaker-live-quality-monitoring",
+      "title": "AWS adds live quality monitoring to SageMaker AI",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html"
+      ],
+      "problems": [
+        "The `before` field says teams used custom scoring jobs or manual review for quality regressions; the sources do not state that these were established prior practices."
+      ],
+      "notes": [
+        "The AWS blog states 15 DEC 2026 and does not contradict the item's 2026-12-15 date.",
+        "The documentation does not state the announcement date, but the published blog does."
+      ]
+    },
+    {
+      "id": "2026-12-15-aws-agentcore-guardrail-effects",
+      "title": "AWS adds guardrail effects to AgentCore policies",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-in-policies.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The AWS blog gives 15 DEC 2026, matching the item's date.",
+        "The documentation provides regional and streaming availability details but no separate announcement date."
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-cloud-sandbox-workbench",
+      "title": "GitHub adds private network access to Copilot cloud sandboxes",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+        "https://docs.github.com/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes"
+      ],
+      "problems": [
+        "The `before` field says teams used separate test environments and local checkouts to reach internal systems; the sources mention avoiding those steps but do not establish them as the stated prior workflow."
+      ],
+      "notes": [
+        "Both GitHub changelogs give December 15, 2026, matching the item's date.",
+        "The cloud-sandbox documentation describes private-network access separately and gives no different announcement date."
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-adaptive-review-default",
+      "title": "GitHub makes Adaptive the default for Copilot code review",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption"
+      ],
+      "problems": [],
+      "notes": [
+        "The changelog gives December 15, 2026 for the generally available features and January 14, 2027 for the default change.",
+        "The documentation describes the $0.25, $1.50, and $10 values as estimates rather than fixed prices."
+      ]
+    },
+    {
+      "id": "2026-12-14-openai-skydive-desktop-computer-use",
+      "title": "OpenAI adds live desktop control in Skydive",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://openai.com/index/meet-skydive/",
+        "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+      ],
+      "problems": [
+        "The `before` field says teams used browser automation or app-specific APIs for desktop software; the Skydive sources support screenshot-action loops but do not establish those other prior methods as the item's stated baseline."
+      ],
+      "notes": [
+        "OpenAI's page gives December 14, 2026 and is consistent with the item's date.",
+        "The system-card addendum was published October 26, 2026 and records a December 14, 2026 Skydive change entry."
+      ]
+    }
+  ]
+}

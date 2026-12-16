@@ -1,15 +1,36 @@
 {
-  "lastScan": "2026-12-14T21:47:17+01:00",
-  "publishedLastScan": 1,
-  "heldLastScan": 2,
+  "lastScan": "2026-12-16T01:21:38.9436604+01:00",
+  "publishedLastScan": 2,
+  "heldLastScan": 3,
   "factCheck": {
     "ran": true,
-    "checked": 3,
-    "supported": 3,
-    "unsupported": 0,
+    "checked": 5,
+    "supported": 2,
+    "unsupported": 3,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-16",
+      "title": "AWS adds live quality monitoring to SageMaker AI",
+      "reasons": [
+        "Fact check: The `before` field says teams used custom scoring jobs or manual review for quality regressions; the sources do not state that these were established prior practices."
+      ]
+    },
+    {
+      "day": "2026-12-16",
+      "title": "GitHub adds private network access to Copilot cloud sandboxes",
+      "reasons": [
+        "Fact check: The `before` field says teams used separate test environments and local checkouts to reach internal systems; the sources mention avoiding those steps but do not establish them as the stated prior workflow."
+      ]
+    },
+    {
+      "day": "2026-12-16",
+      "title": "OpenAI adds live desktop control in Skydive",
+      "reasons": [
+        "Fact check: The `before` field says teams used browser automation or app-specific APIs for desktop software; the Skydive sources support screenshot-action loops but do not establish those other prior methods as the item's stated baseline."
+      ]
+    },
     {
       "day": "2026-12-14",
       "title": "OpenAI brings Skydive desktop control to ChatGPT",
@@ -58,27 +79,6 @@
       "title": "AWS adds HyperPod workload controls to SageMaker Studio",
       "reasons": [
         "Fact check: whyCare says a shared queue can standardize submissions across a cluster | The source says the queue lists pending workloads and allows priority changes; it does not say the queue standardizes submissions."
-      ]
-    },
-    {
-      "day": "2026-12-07",
-      "title": "OpenAI and Anthropic report cryptographic weaknesses found in model testing",
-      "reasons": [
-        "action: must be an object"
-      ]
-    },
-    {
-      "day": "2026-12-06",
-      "title": "AWS adds Z.AI GLM 5.4 to Amazon Bedrock",
-      "reasons": [
-        "Fact check: The item says Bedrock previously offered Z.AI models through GLM 5.3. | The sources say nothing that Bedrock previously offered GLM 5.3."
-      ]
-    },
-    {
-      "day": "2026-12-03",
-      "title": "AWS makes production-aware code review generally available",
-      "reasons": [
-        "Fact check: \"No generally available service let teams choose static review or verification testing by branch\" | The sources say this became generally available and describe review-depth choices, but they do not establish that no generally available service offering either choice existed before this release."
       ]
     }
   ]

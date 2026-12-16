@@ -1,0 +1,94 @@
+{
+  "scannedAt": "2026-12-16T01:21:38.9436604+01:00",
+  "updates": [
+    {
+      "id": "2026-12-15-aws-agentcore-guardrail-effects",
+      "date": "2026-12-15",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "guardrail policy effects",
+      "impact": "Incremental",
+      "title": "AWS adds guardrail effects to AgentCore policies",
+      "whatChanged": "AWS expanded Amazon Bedrock AgentCore Policy Authoring on 15 December with four effects: redactInput, redactOutput, suppressOutput and interruptOutput. The rules inspect supported model requests and responses or tool outputs with Amazon Bedrock Guardrails, then compile natural-language policies into Dogwood runtime rules.",
+      "whyCare": "Teams can mask sensitive data and check content at the agent policy boundary instead of adding each check to every tool. Regional availability and streaming behavior limit where each rule fits.",
+      "before": "AgentCore policies could permit or forbid actions and evaluate tool inputs, time constraints and semantic conditions, but they lacked these output-handling effects.",
+      "after": "Policy authors can redact sensitive data, withhold a full response or stop a response stream when checks find flagged content.",
+      "learn": "Compare AgentCore policy checks with application guardrails and third-party providers. Check regional support, supported model APIs and permitted content before an interrupt stops a stream.",
+      "cloudPrimitives": [
+        "Compute",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - New Guardrails effects in AgentCore Policy Authoring",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+        },
+        {
+          "name": "Amazon Bedrock AgentCore Documentation - Guardrails in policies",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-in-policies.html"
+        }
+      ],
+      "architectureImplication": "Centralize enforcement in the AgentCore policy runtime when it matches your deployment. Keep application controls for unsupported Regions, formats and providers, and block sensitive output before policy decisions complete.",
+      "tradeoffs": [
+        "Region coverage",
+        "Guardrail dependencies",
+        "Streaming disclosure",
+        "Policy complexity"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "managed-vs-custom-runtime",
+        "identity-and-permissions"
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-adaptive-review-default",
+      "date": "2026-12-15",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "adaptive review cost default",
+      "impact": "Incremental",
+      "title": "GitHub makes Adaptive the default for Copilot code review",
+      "whatChanged": "GitHub made Adaptive and Max code-review efforts generally available on 15 December. From 14 January 2027, GitHub will change the default review effort from Balanced to Adaptive when no other setting applies. Adaptive can select Max up to the configured enterprise, organization or repository ceiling.",
+      "whyCare": "Repositories without an explicit review level may use more AI credits because Adaptive can choose Max within the configured ceiling. GitHub estimates $10 per Max review, compared with $1.50 for Balanced.",
+      "before": "GitHub's built-in default stayed at Balanced. Administrators could set review effort at enterprise, organization and repository levels.",
+      "after": "Adaptive becomes the default on 14 January unless another setting fixes the effort. The configured maximum limits which effort Adaptive can select.",
+      "learn": "Review enterprise and repository ceilings. Set Balanced explicitly to keep the current default, then estimate AI Credits for automatic reviews before 14 January.",
+      "cloudPrimitives": [
+        "Compute"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Copilot code review Max and Adaptive become generally available",
+          "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+        },
+        {
+          "name": "GitHub Documentation - Estimated Copilot code review consumption",
+          "url": "https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption"
+        }
+      ],
+      "architectureImplication": "Set maximum review effort and billing policy as explicit controls. Track AI Credit use by repository after Adaptive becomes the default, and compare findings with review latency.",
+      "tradeoffs": [
+        "Review depth",
+        "AI Credit cost",
+        "Review latency"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "cost-and-routing",
+        "observability-and-evals",
+        "security-and-guardrails"
+      ],
+      "action": {
+        "type": "pricing",
+        "by": "2027-01-14",
+        "what": "Set Balanced as the review effort if you need to preserve the current default and limit AI Credit changes."
+      }
+    }
+  ]
+}
