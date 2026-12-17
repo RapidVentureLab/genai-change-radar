@@ -135,5 +135,8 @@
   "2026-12-12-langchain-robin-model-routing": "1517cd4f443b",
   "2026-12-14-langchain-langsmith-chat-persistent-agent": "4377b3e4969d",
   "2026-12-15-aws-agentcore-guardrail-effects": "f8a2f7f011cc",
-  "2026-12-15-github-copilot-adaptive-review-default": "7bd9d88377ba"
+  "2026-12-15-github-copilot-adaptive-review-default": "7bd9d88377ba",
+  "2026-12-16-langchain-raven-1-trajectory-evaluator": "7ecaffa75012",
+  "2026-12-15-github-copilot-cloud-sandbox-network-access": "5a907fa382e2",
+  "2026-12-15-github-agent-merge-review-alerts": "5aacb672e07d"
 }

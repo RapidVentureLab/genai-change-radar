@@ -1,0 +1,127 @@
+{
+  "scannedAt": "2026-12-17T11:57:49+01:00",
+  "updates": [
+    {
+      "id": "2026-12-16-langchain-raven-1-trajectory-evaluator",
+      "date": "2026-12-16",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "trajectory evaluation",
+      "impact": "Step-change",
+      "title": "LangChain releases raven-1 for full-trajectory evaluation",
+      "whatChanged": "LangChain released raven-1 on 16 December for trajectory evaluation. It reads up to 5 million tokens and returns evidence spans. It accepts LangSmith, OpenAI, Anthropic and ATIF formats and answers several questions in one pass. LangSmith offers it free through 31 December. OpenRouter lists it at $0.00075 per request plus $0.0025 per million input tokens.",
+      "whyCare": "You can evaluate long-running agent traces without truncating them or paying frontier-model rates for every run. Compare raven-1 with general-purpose judges and your sampling policy.",
+      "before": "Teams sampled production traces or truncated them for general-purpose judge models. Those methods could miss failures outside the sampled or retained context.",
+      "after": "raven-1 reads trajectories up to 5 million tokens and returns evidence spans. Teams can run it through LangSmith Online Evaluators or the System One API via OpenRouter.",
+      "learn": "Test raven-1 against labeled traces before you change evaluation thresholds. Compare its evidence spans and false-positive rates with a general-purpose judge. Check US-only deployment and zero-data-retention terms before sending production traces.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "LangChain - raven-1: a model for evaluating agent trajectories",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+        },
+        {
+          "name": "LangChain - How we built raven-1 to evaluate million-token agent trajectories",
+          "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+        }
+      ],
+      "architectureImplication": "Add trajectory-level evaluation when long traces make sampled or truncated judging unreliable. Compare raven-1 with general-purpose judges and self-hosted evaluation models. Validate LangChain's cost and accuracy claims on your own traces.",
+      "tradeoffs": [
+        "Vendor-reported accuracy",
+        "Evaluator calibration",
+        "US-only deployment",
+        "Trace privacy"
+      ],
+      "vendors": [
+        "LangChain"
+      ],
+      "decisions": [
+        "observability-and-evals",
+        "model-selection",
+        "cost-and-routing"
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-cloud-sandbox-network-access",
+      "date": "2026-12-15",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "cloud agent access",
+      "impact": "Step-change",
+      "title": "GitHub adds terminals and private-network access to Copilot cloud sessions",
+      "whatChanged": "On 15 December, GitHub made filesystem browsing and terminal access generally available in Copilot cloud sessions. Port forwarding is rolling out across Copilot plans in December. Tailscale connectivity lets sessions access private network resources under grants. Sessions support the Copilot app, Visual Studio Code, github.com and GitHub Mobile.",
+      "whyCare": "You can inspect and test the agent's real environment without recreating it locally, and reach internal staging or package services. Administrators must scope Tailscale grants at a network trust boundary.",
+      "before": "Cloud agent sessions were harder to inspect. They could not directly reach selected private services or let users test sandbox-hosted apps from their own devices.",
+      "after": "Users can inspect files and run terminal commands. They can preview apps through private port-forwarded URLs that only the signed-in user can open and give agent sessions scoped access to private services through Tailscale.",
+      "learn": "Scope Tailscale grants and the repository or organization auth secret before you connect internal services. Test port-forwarding access controls. Compare the managed sandbox with local agent sessions or a self-hosted runtime.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - New ways to build and test with Copilot in the cloud",
+          "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+        }
+      ],
+      "architectureImplication": "Treat each cloud session as a remote development environment with access to internal services. Scope network grants and secrets at the repository or organization boundary. Retain local or self-hosted agents for workloads with different data-residency or control needs.",
+      "tradeoffs": [
+        "Private network exposure",
+        "Secret management",
+        "Cloud sandbox controls",
+        "Phased availability"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "deployment",
+        "identity-and-permissions",
+        "security-and-guardrails"
+      ]
+    },
+    {
+      "id": "2026-12-15-github-agent-merge-review-alerts",
+      "date": "2026-12-15",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "pull request repair",
+      "impact": "Incremental",
+      "title": "GitHub lets Agent Merge fix reviews and code scanning alerts",
+      "whatChanged": "On 15 December, GitHub expanded Agent Merge in the cloud to address selected Copilot or human reviews and code scanning alerts, in addition to failed Actions workflows and merge conflicts. Repository and organization pull request policies can enable it automatically. Usage is billed to the pull request author. Pull requests from users without Copilot licenses are excluded.",
+      "whyCare": "Teams can move routine review fixes and alerts into the pull request loop. Broad policies can create agent-written changes without per-pull-request opt-in. The pull request author pays for Agent Merge use.",
+      "before": "Agent Merge handled failed Actions workflows and merge conflicts. Administrators could not enable it through repository or organization pull request policies.",
+      "after": "Agent Merge addresses selected review feedback and code scanning alerts. Repository and organization policies enable it automatically, subject to Copilot licensing and author-level billing.",
+      "learn": "Pilot Agent Merge on selected repositories. Choose which review and security findings it can fix. Review its commits before merge. Confirm how usage charges map to pull request authors.",
+      "cloudPrimitives": [
+        "Compute",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Agent Merge in the cloud adds review fixes and easier rollout",
+          "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
+        }
+      ],
+      "architectureImplication": "Treat pull request repair as a policy-controlled step in the code-review workflow. Compare it with custom GitHub Actions and other coding agents. Retain human review and clear ownership before merging changes.",
+      "tradeoffs": [
+        "Automatic code changes",
+        "Author-level billing",
+        "Repository policy scope",
+        "Copilot license requirements"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "agent-vs-workflow",
+        "human-approval",
+        "security-and-guardrails"
+      ]
+    }
+  ]
+}

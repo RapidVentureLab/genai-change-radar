@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 00:21:38 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:57:49 GMT</lastBuildDate>
+    <item>
+      <title>LangChain releases raven-1 for full-trajectory evaluation</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-16-langchain-raven-1-trajectory-evaluator</link>
+      <guid isPermaLink="false">2026-12-16-langchain-raven-1-trajectory-evaluator</guid>
+      <pubDate>Wed, 16 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can evaluate long-running agent traces without truncating them or paying frontier-model rates for every run. Compare raven-1 with general-purpose judges and your sampling policy. What to do: Test raven-1 against labeled traces before you change evaluation thresholds. Compare its evidence spans and false-positive rates with a general-purpose judge. Check US-only deployment and zero-data-retention terms before sending production traces.</description>
+      <category>Production &amp; Business</category>
+      <category>LangChain</category>
+    </item>
     <item>
       <title>AWS adds guardrail effects to AgentCore policies</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-aws-agentcore-guardrail-effects</link>
@@ -17,12 +26,30 @@
       <category>AWS</category>
     </item>
     <item>
+      <title>GitHub lets Agent Merge fix reviews and code scanning alerts</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-github-agent-merge-review-alerts</link>
+      <guid isPermaLink="false">2026-12-15-github-agent-merge-review-alerts</guid>
+      <pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can move routine review fixes and alerts into the pull request loop. Broad policies can create agent-written changes without per-pull-request opt-in. The pull request author pays for Agent Merge use. What to do: Pilot Agent Merge on selected repositories. Choose which review and security findings it can fix. Review its commits before merge. Confirm how usage charges map to pull request authors.</description>
+      <category>Production &amp; Business</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>GitHub makes Adaptive the default for Copilot code review</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-github-copilot-adaptive-review-default</link>
       <guid isPermaLink="false">2026-12-15-github-copilot-adaptive-review-default</guid>
       <pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate>
       <description>Repositories without an explicit review level may use more AI credits because Adaptive can choose Max within the configured ceiling. GitHub estimates $10 per Max review, compared with $1.50 for Balanced. What to do: Review enterprise and repository ceilings. Set Balanced explicitly to keep the current default, then estimate AI Credits for automatic reviews before 14 January.</description>
       <category>Production &amp; Business</category>
+      <category>GitHub</category>
+    </item>
+    <item>
+      <title>GitHub adds terminals and private-network access to Copilot cloud sessions</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-15-github-copilot-cloud-sandbox-network-access</link>
+      <guid isPermaLink="false">2026-12-15-github-copilot-cloud-sandbox-network-access</guid>
+      <pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can inspect and test the agent's real environment without recreating it locally, and reach internal staging or package services. Administrators must scope Tailscale grants at a network trust boundary. What to do: Scope Tailscale grants and the repository or organization auth secret before you connect internal services. Test port-forwarding access controls. Compare the managed sandbox with local agent sessions or a self-hosted runtime.</description>
+      <category>Agent &amp; Infrastructure</category>
       <category>GitHub</category>
     </item>
     <item>
@@ -435,34 +462,6 @@
       <guid isPermaLink="false">2026-11-06-github-copilot-review-settings-api</guid>
       <pubDate>Fri, 06 Nov 2026 06:00:00 GMT</pubDate>
       <description>You can manage code review policy alongside repository provisioning and trace which tools or instructions shaped a review. Enterprise and organization settings endpoints do not support GitHub Apps or fine-grained personal access tokens. What to do: Automate a test policy at repository scope first. Check the role and token requirements for each endpoint, then verify review effort and source attribution in your reporting.</description>
-      <category>Production &amp; Business</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>GitHub makes Copilot in Slack and Teams generally available</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-06-github-copilot-slack-teams-ga</link>
-      <guid isPermaLink="false">2026-11-06-github-copilot-slack-teams-ga</guid>
-      <pubDate>Fri, 06 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can move from a Slack or Teams discussion to a coding session without changing tools. Teams Canvas lets teammates review plans and changes together. Treat general availability as an adoption option; keep pull-request review in place. What to do: Pilot @GitHub with one team. Check repository selection and review permissions before allowing it to create pull requests from a conversation. Confirm that issues and pull requests identify the Slack or Teams user who started them.</description>
-      <category>Application &amp; Workflow</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>AWS adds cited Web Answer to AgentCore Gateway</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-05-aws-agentcore-web-answer</link>
-      <guid isPermaLink="false">2026-11-05-aws-agentcore-web-answer</guid>
-      <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can avoid maintaining a separate search, retrieval, synthesis and citation pipeline for current-web questions. Keep Web Search when your agent needs raw ranked results and your own synthesis logic. What to do: Compare cited answer quality, freshness, latency and cost with your search pipeline. Set domain filters and test citation coverage before exposing results to users.</description>
-      <category>Data &amp; Knowledge</category>
-      <category>AWS</category>
-      <category>Open standards</category>
-    </item>
-    <item>
-      <title>GitHub adds Copilot code review outcomes to its usage API</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-05-github-copilot-review-metrics</link>
-      <guid isPermaLink="false">2026-11-05-github-copilot-review-metrics</guid>
-      <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can track whether developers act on Copilot's review feedback and compare comment types and customizations. Treat these as measures of feedback uptake; they do not prove that code quality improved. What to do: Calculate addressed rates alongside human change requests. Review the merge-day counting and access rules before comparing repositories.</description>
       <category>Production &amp; Business</category>
       <category>GitHub</category>
     </item>

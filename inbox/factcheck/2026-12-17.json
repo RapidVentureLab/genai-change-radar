@@ -1,0 +1,49 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-17T10:59:29+00:00",
+  "items": [
+    {
+      "id": "2026-12-16-langchain-raven-1-trajectory-evaluator",
+      "title": "LangChain releases raven-1 for full-trajectory evaluation",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+        "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+      ],
+      "problems": [],
+      "notes": [
+        "Both LangChain sources give December 16, 2026 explicitly.",
+        "The sources give the free period as through December 31, 2026.",
+        "The sources give the OpenRouter rate as $0.00075 per request plus $0.0025 per million input tokens."
+      ]
+    },
+    {
+      "id": "2026-12-15-github-copilot-cloud-sandbox-network-access",
+      "title": "GitHub adds terminals and private-network access to Copilot cloud sessions",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+      ],
+      "problems": [],
+      "notes": [
+        "The GitHub source gives December 15, 2026 explicitly.",
+        "The source says port forwarding is rolling out in December, rather than already available to every plan.",
+        "The source says filesystem access is available in the Copilot App, Visual Studio Code, and github.com, while port forwarding and terminal access are also available in GitHub Mobile."
+      ]
+    },
+    {
+      "id": "2026-12-15-github-agent-merge-review-alerts",
+      "title": "GitHub lets Agent Merge fix reviews and code scanning alerts",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
+      ],
+      "problems": [],
+      "notes": [
+        "The GitHub source gives December 15, 2026 explicitly.",
+        "The source says pull-request usage is billed to the user who opened the pull request.",
+        "The source says users without Copilot licenses, including bots, will not be automatically enrolled."
+      ]
+    }
+  ]
+}
