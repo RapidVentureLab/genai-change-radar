@@ -1,0 +1,71 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-17-mistral-5-nano-flash",
+      "date": "2026-12-17",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "open-weight model releases",
+      "impact": "Step-change",
+      "title": "Mistral releases open-weight Mistral 5 Nano and Flash",
+      "whatChanged": "Mistral released Mistral 5 Nano and Flash as public-preview open-weight models on 17 December. Nano has 95.2B total and 6.7B active parameters. Flash has 422.1B total and 24.1B active parameters. Both offer 1M-token context, function calling, and structured outputs. Preview API prices are $0.105/$0.30 per million input/output tokens for Nano and $0.21/$0.60 for Flash.",
+      "whyCare": "Teams can test Nano's 6.7B active parameters for local inference alongside hosted APIs, after Mistral reports it runs on one Hopper GPU. The preview license requires a separate commercial license for model-as-a-service use or organizations with over $1B in aggregate revenue during any consecutive 12 months.",
+      "before": "Before this release, Mistral's open-weight Large 4 had 1.05T total and 52B active parameters. Teams had no Mistral 5 checkpoint to test.",
+      "after": "Teams can test Nano at 95.2B/6.7B and Flash at 422.1B/24.1B total/active parameters, with 1M-token context, or call the preview APIs. Mistral lists separate input and output rates for both models.",
+      "learn": "Benchmark both models against hosted APIs and open alternatives such as Qwen4-35B-A3B on representative tasks, throughput, and GPU memory. Review the license before commercial use. Keep preview models outside critical workloads until you validate reliability and availability.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "Mistral - Mistral 5 Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "name": "Mistral Docs - Mistral 5 Nano",
+          "url": "https://docs.mistral.ai/models/mistral-5-nano"
+        },
+        {
+          "name": "Mistral Docs - Mistral 5 Flash",
+          "url": "https://docs.mistral.ai/models/mistral-5-flash"
+        },
+        {
+          "name": "Hugging Face - Mistral 5 Nano license",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+        },
+        {
+          "name": "Hugging Face - Mistral 5 Flash license",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md"
+        },
+        {
+          "name": "Mistral Docs - Mistral Large 4",
+          "url": "https://docs.mistral.ai/models/mistral-large-4-0"
+        },
+        {
+          "name": "Qwen - Qwen4-35B-A3B model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "architectureImplication": "Compare Nano's local-inference option with Mistral Large 4, Qwen4-35B-A3B, and hosted APIs. Benchmark quality, GPU memory, throughput, and cost. Apply Mistral 5's separate-license trigger before deploying the weights.",
+      "tradeoffs": [
+        "Preview status",
+        "License terms",
+        "Hardware requirements",
+        "Vendor-reported evaluations"
+      ],
+      "vendors": [
+        "Open models"
+      ],
+      "decisions": [
+        "model-selection",
+        "hosted-vs-open",
+        "deployment"
+      ],
+      "heldReasons": [
+        "whyCare: 46 words, limit 45"
+      ]
+    }
+  ]
+}

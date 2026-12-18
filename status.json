@@ -1,15 +1,22 @@
 {
-  "lastScan": "2026-12-17T11:57:49+01:00",
-  "publishedLastScan": 3,
-  "heldLastScan": 0,
+  "lastScan": "2026-12-18T11:31:37+01:00",
+  "publishedLastScan": 0,
+  "heldLastScan": 1,
   "factCheck": {
     "ran": true,
-    "checked": 3,
-    "supported": 3,
+    "checked": 1,
+    "supported": 1,
     "unsupported": 0,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-18",
+      "title": "Mistral releases open-weight Mistral 5 Nano and Flash",
+      "reasons": [
+        "whyCare: 46 words, limit 45"
+      ]
+    },
     {
       "day": "2026-12-16",
       "title": "AWS adds live quality monitoring to SageMaker AI",
@@ -72,13 +79,6 @@
       "title": "AWS adds Strands Box to AgentCore with gateway-held credentials",
       "reasons": [
         "decisions: unknown value \"managed-vs-custom-agent-runtime\""
-      ]
-    },
-    {
-      "day": "2026-12-08",
-      "title": "AWS adds HyperPod workload controls to SageMaker Studio",
-      "reasons": [
-        "Fact check: whyCare says a shared queue can standardize submissions across a cluster | The source says the queue lists pending workloads and allows priority changes; it does not say the queue standardizes submissions."
       ]
     }
   ]

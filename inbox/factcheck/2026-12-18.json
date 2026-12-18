@@ -1,0 +1,26 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-18T10:33:38+00:00",
+  "items": [
+    {
+      "id": "2026-12-17-mistral-5-nano-flash",
+      "title": "Mistral releases open-weight Mistral 5 Nano and Flash",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://mistral.ai/news/mistral-5/",
+        "https://docs.mistral.ai/models/mistral-5-nano",
+        "https://docs.mistral.ai/models/mistral-5-flash",
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md",
+        "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md",
+        "https://docs.mistral.ai/models/mistral-large-4-0",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "problems": [],
+      "notes": [
+        "The Mistral announcement gives December 17, 2026, exactly matching the item date.",
+        "The Mistral model documentation gives the Nano as 95.2B total and 6.7B active parameters and the Flash as 422.1B total and 24.1B active parameters.",
+        "The Hugging Face Qwen4 model card identifies Qwen4-35B-A3B and supports its use as a local or hosted alternative."
+      ]
+    }
+  ]
+}
