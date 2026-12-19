@@ -1,0 +1,46 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-19T10:03:08+00:00",
+  "items": [
+    {
+      "id": "2026-12-18-openai-gpt-live-1-2-full-duplex-video",
+      "title": "OpenAI releases GPT-Live-1.2 with full-duplex video",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://openai.com/index/introducing-gpt-live-1-2/",
+        "https://developers.openai.com/api/docs/guides/live",
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
+      ],
+      "problems": [],
+      "notes": [
+        "The OpenAI release page is dated December 18, 2026, matching the item date."
+      ]
+    },
+    {
+      "id": "2026-12-18-aws-sagemaker-numeric-inference-targets",
+      "title": "AWS adds numeric targets to SageMaker AI inference recommendations",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The AWS blog is dated December 18, 2026, matching the item date."
+      ]
+    },
+    {
+      "id": "2026-12-18-github-apps-actions-workload-federation",
+      "title": "GitHub lets Actions workflows use OIDC for GitHub Apps",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+        "https://docs.github.com/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps"
+      ],
+      "problems": [],
+      "notes": [
+        "The GitHub changelog is dated December 18, 2026, matching the item date."
+      ]
+    }
+  ]
+}

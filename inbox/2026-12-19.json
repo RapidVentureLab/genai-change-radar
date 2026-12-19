@@ -1,0 +1,133 @@
+{
+  "scannedAt": "2026-12-19T11:01:34+01:00",
+  "updates": [
+    {
+      "id": "2026-12-18-openai-gpt-live-1-2-full-duplex-video",
+      "date": "2026-12-18",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "full-duplex video",
+      "impact": "Step-change",
+      "title": "OpenAI releases GPT-Live-1.2 with full-duplex video",
+      "whatChanged": "On 18 December, OpenAI released GPT-Live-1.2 with API support for native full-duplex video. A live session processes speech and video frames while the model listens, speaks and responds. It can delegate complex reasoning to frontier models. ChatGPT offers live video and screen sharing on iOS and Android to paid plans.",
+      "whyCare": "GPT-Live-1 handled full-duplex audio, and GPT-6.3 Astra processed audio and video directly. GPT-Live-1.2 brings them together in a live voice session, so teams can test camera-aware agents without a separate frame loop.",
+      "before": "GPT-Live-1 handled full-duplex audio. GPT-6.3 Astra processed audio and video directly.",
+      "after": "GPT-Live-1.2 processes live speech and video together. Developers can build audiovisual agents through the OpenAI API.",
+      "learn": "Test continuous video against a sampled-frame pipeline on your target tasks. Measure latency, missed frames and safety. Keep capture user-controlled and handle visual mistakes.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "name": "OpenAI API documentation - Realtime API",
+          "url": "https://developers.openai.com/api/docs/guides/live"
+        },
+        {
+          "name": "OpenAI - Introducing GPT-6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "architectureImplication": "Use one realtime session for audio, video and speech turn-taking where continuous perception matters. Keep capture user-controlled and preserve approval boundaries because the model can miss movement, misread small text or claim a step was completed.",
+      "tradeoffs": [
+        "Video reliability",
+        "Latency",
+        "Safety controls"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "model-selection",
+        "agent-vs-workflow",
+        "security-and-guardrails"
+      ]
+    },
+    {
+      "id": "2026-12-18-aws-sagemaker-numeric-inference-targets",
+      "date": "2026-12-18",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "numeric inference targets",
+      "impact": "Incremental",
+      "title": "AWS adds numeric targets to SageMaker AI inference recommendations",
+      "whatChanged": "On 18 December, AWS added numeric latency, throughput and cost targets to Amazon SageMaker AI inference recommendations. Jobs benchmark deployment configurations on GPU instances, label each MET or NOT_MET, and rank configurations that meet the target by cost. If none pass, SageMaker returns the closest configurations.",
+      "whyCare": "You can choose a deployment against a concrete service objective instead of optimizing only for a direction such as lowest cost or latency. Validate the recommendations against your traffic and service-level objective.",
+      "before": "SageMaker recommendations prioritized one direction, such as lowest cost, lowest latency or highest throughput. They could not rank the cheapest configuration that met a numeric target.",
+      "after": "You can specify a numeric target for p50 or p90 latency, throughput or cost. SageMaker benchmarks candidate configurations and ranks target-meeting options by cost.",
+      "learn": "Translate an application service-level objective into the matching metric and target. Test representative prompt lengths, output lengths and concurrency. Check failed requests and validate the selected configuration under production traffic.",
+      "cloudPrimitives": [
+        "Compute"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Set numeric targets in Amazon SageMaker AI inference recommendations",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+        },
+        {
+          "name": "Amazon SageMaker AI User Guide - Optimized generative AI inference recommendations",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+        }
+      ],
+      "architectureImplication": "Use the application service-level objective as an inference recommendation constraint. Compare deployment candidates against measured load and expected cost, then repeat when workloads or instance options change.",
+      "tradeoffs": [
+        "Benchmark representativeness",
+        "AWS service scope",
+        "Benchmark compute"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "cost-and-routing"
+      ]
+    },
+    {
+      "id": "2026-12-18-github-apps-actions-workload-federation",
+      "date": "2026-12-18",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "GitHub App workload federation",
+      "impact": "Incremental",
+      "title": "GitHub lets Actions workflows use OIDC for GitHub Apps",
+      "whatChanged": "On 18 December, GitHub opened workload federation for GitHub Apps in public preview. Trusted GitHub Actions workflows exchange OIDC tokens for short-lived installation tokens, which can replace stored app private keys. Policies scope trust to a repository, workflow file, branch and event types; the preview supports private apps owned by the workflow's organization.",
+      "whyCare": "You can remove long-lived app keys from CI secrets and scope token issuance to specific workflows. The preview has issuer and endpoint limits, so check every workflow before migrating.",
+      "before": "Teams stored and rotated GitHub App private keys as Actions secrets, then used them to request installation access tokens.",
+      "after": "A trusted Actions workflow presents an OIDC token and receives a short-lived installation token. Policies constrain trust to a repository, workflow file, branch and event types.",
+      "learn": "Inventory workflows and their app access. Pilot policies on one repository and branch. Verify every required endpoint and workflow event, then remove the private-key secret after migration.",
+      "cloudPrimitives": [
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - GitHub Apps now trust Actions workflows as credentials",
+          "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+        },
+        {
+          "name": "GitHub Docs - Configuring workload federation for GitHub Apps",
+          "url": "https://docs.github.com/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps"
+        }
+      ],
+      "architectureImplication": "Use OIDC federation instead of storing GitHub App private keys in Actions secrets for eligible workflows. Scope policies to exact workflow identity and least privilege; retain key-based authentication for unsupported app types, issuers or endpoints.",
+      "tradeoffs": [
+        "Public preview",
+        "Issuer and endpoint limits",
+        "Policy maintenance"
+      ],
+      "vendors": [
+        "GitHub"
+      ],
+      "decisions": [
+        "identity-and-permissions",
+        "security-and-guardrails",
+        "deployment"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,34 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 10:31:37 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:01:34 GMT</lastBuildDate>
+    <item>
+      <title>AWS adds numeric targets to SageMaker AI inference recommendations</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-18-aws-sagemaker-numeric-inference-targets</link>
+      <guid isPermaLink="false">2026-12-18-aws-sagemaker-numeric-inference-targets</guid>
+      <pubDate>Fri, 18 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can choose a deployment against a concrete service objective instead of optimizing only for a direction such as lowest cost or latency. Validate the recommendations against your traffic and service-level objective. What to do: Translate an application service-level objective into the matching metric and target. Test representative prompt lengths, output lengths and concurrency. Check failed requests and validate the selected configuration under production traffic.</description>
+      <category>Production &amp; Business</category>
+      <category>AWS</category>
+    </item>
+    <item>
+      <title>GitHub lets Actions workflows use OIDC for GitHub Apps</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-18-github-apps-actions-workload-federation</link>
+      <guid isPermaLink="false">2026-12-18-github-apps-actions-workload-federation</guid>
+      <pubDate>Fri, 18 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can remove long-lived app keys from CI secrets and scope token issuance to specific workflows. The preview has issuer and endpoint limits, so check every workflow before migrating. What to do: Inventory workflows and their app access. Pilot policies on one repository and branch. Verify every required endpoint and workflow event, then remove the private-key secret after migration.</description>
+      <category>Agent &amp; Infrastructure</category>
+      <category>GitHub</category>
+    </item>
+    <item>
+      <title>OpenAI releases GPT-Live-1.2 with full-duplex video</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-18-openai-gpt-live-1-2-full-duplex-video</link>
+      <guid isPermaLink="false">2026-12-18-openai-gpt-live-1-2-full-duplex-video</guid>
+      <pubDate>Fri, 18 Dec 2026 06:00:00 GMT</pubDate>
+      <description>GPT-Live-1 handled full-duplex audio, and GPT-6.3 Astra processed audio and video directly. GPT-Live-1.2 brings them together in a live voice session, so teams can test camera-aware agents without a separate frame loop. What to do: Test continuous video against a sampled-frame pipeline on your target tasks. Measure latency, missed frames and safety. Keep capture user-controlled and handle visual mistakes.</description>
+      <category>Model</category>
+      <category>OpenAI</category>
+    </item>
     <item>
       <title>LangChain releases raven-1 for full-trajectory evaluation</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-16-langchain-raven-1-trajectory-evaluator</link>
@@ -437,33 +464,6 @@
       <description>You can set retrieval effort per request: return source passages, answer a direct question with one retrieval, or keep iterative search for complex questions. This can cut model calls and latency on simple queries while preserving multi-step retrieval for harder ones. What to do: Route direct questions to one iteration and passage-only workflows to zero. Test the iteration cap on multi-part queries, then compare latency, model calls, and answer quality with your existing retrieval path.</description>
       <category>Data &amp; Knowledge</category>
       <category>AWS</category>
-    </item>
-    <item>
-      <title>Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-09-claude-fable-mythos-52</link>
-      <guid isPermaLink="false">2026-11-09-claude-fable-mythos-52</guid>
-      <pubDate>Mon, 09 Nov 2026 06:00:00 GMT</pubDate>
-      <description>The release adds a high-capability model for harder technical work and a separate access path for sensitive domains. Compare its speed, cost, and safeguards with your current model before routing high-stakes tasks. What to do: Test Fable 5.2 on your technical workloads before rerouting traffic. Compare completed-task cost and latency with Opus 5.5 or open models. Apply for Mythos if your organization needs its sensitive-domain capabilities.</description>
-      <category>Model</category>
-      <category>Anthropic</category>
-    </item>
-    <item>
-      <title>AWS adds GPU partitioning to SageMaker inference</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-06-aws-sagemaker-mig-partitioning</link>
-      <guid isPermaLink="false">2026-11-06-aws-sagemaker-mig-partitioning</guid>
-      <pubDate>Fri, 06 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can consolidate smaller inference workloads with hardware isolation and fixed resources, instead of paying for underused full GPUs or operating MIG on Kubernetes. Compare supported GPU profiles, model memory needs and endpoint limits before moving workloads. What to do: Test your workload against supported GPU profiles and endpoint limits. Compare partitioned inference components with multi-model endpoints and self-managed Kubernetes. Measure latency and cost before moving production traffic.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
-    </item>
-    <item>
-      <title>GitHub exposes Copilot code review settings through APIs</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-06-github-copilot-review-settings-api</link>
-      <guid isPermaLink="false">2026-11-06-github-copilot-review-settings-api</guid>
-      <pubDate>Fri, 06 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can manage code review policy alongside repository provisioning and trace which tools or instructions shaped a review. Enterprise and organization settings endpoints do not support GitHub Apps or fine-grained personal access tokens. What to do: Automate a test policy at repository scope first. Check the role and token requirements for each endpoint, then verify review effort and source attribution in your reporting.</description>
-      <category>Production &amp; Business</category>
-      <category>GitHub</category>
     </item>
   </channel>
 </rss>

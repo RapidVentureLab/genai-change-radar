@@ -138,5 +138,8 @@
   "2026-12-15-github-copilot-adaptive-review-default": "7bd9d88377ba",
   "2026-12-16-langchain-raven-1-trajectory-evaluator": "7ecaffa75012",
   "2026-12-15-github-copilot-cloud-sandbox-network-access": "5a907fa382e2",
-  "2026-12-15-github-agent-merge-review-alerts": "5aacb672e07d"
+  "2026-12-15-github-agent-merge-review-alerts": "5aacb672e07d",
+  "2026-12-18-openai-gpt-live-1-2-full-duplex-video": "2fe9151a96bd",
+  "2026-12-18-aws-sagemaker-numeric-inference-targets": "b762d3d679d7",
+  "2026-12-18-github-apps-actions-workload-federation": "e8fb0ebfa2a5"
 }
