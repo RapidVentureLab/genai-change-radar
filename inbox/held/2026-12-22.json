@@ -1,0 +1,52 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-21-openai-gpt-62-cyber",
+      "date": "2026-12-21",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "restricted cyber model",
+      "impact": "Step-change",
+      "title": "OpenAI offers GPT-6.2 Cyber to select Daybreak Red customers",
+      "whatChanged": "On 21 December, OpenAI introduced GPT-6.2 Cyber for select Daybreak Red customers and offered it through Amazon Bedrock. OpenAI says it can analyze software binaries, develop patches and test them. Daybreak gates access, and the reported capability results come from OpenAI's evaluations.",
+      "whyCare": "Security teams can assess a specialized model for authorized binary analysis and patch checks, including software without source code. Select-customer access limits its immediate use as a production dependency.",
+      "before": "Teams used source-based scanners and general-purpose models for security review. General models may restrict some offensive-security tasks.",
+      "after": "Daybreak Red customers can request GPT-6.2 Cyber, including through Amazon Bedrock, for security workflows under OpenAI's safeguards.",
+      "learn": "Confirm program eligibility and define authorized targets before a pilot. Isolate analysis tools and validate findings and patches with security engineers. Compare results with existing scanners and general-purpose models.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        },
+        {
+          "name": "OpenAI - GPT-6.2 Cyber system card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        }
+      ],
+      "architectureImplication": "Treat the model as a privileged security-analysis service. Limit its tool access to authorized assets, contain binary execution, and require security review before deploying patches. Compare its results with existing scanners and general-purpose models.",
+      "tradeoffs": [
+        "Security",
+        "Control",
+        "Access"
+      ],
+      "vendors": [
+        "OpenAI",
+        "AWS"
+      ],
+      "decisions": [
+        "model-selection",
+        "security-and-guardrails",
+        "deployment"
+      ],
+      "heldReasons": [
+        "Fact check: The before claim says teams used source-based scanners and general-purpose models for security review | The sources do not describe prior team practices or say what tools teams used before.",
+        "Fact check: The before claim says general models may restrict some offensive-security tasks | The sources describe restrictions on GPT-6.3 Astra and on GPT-6.2 Cyber, but do not establish a general claim about other general-purpose models."
+      ]
+    }
+  ]
+}

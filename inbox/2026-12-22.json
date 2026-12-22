@@ -1,0 +1,55 @@
+{
+  "scannedAt": "2026-12-22T12:31:47+01:00",
+  "updates": [
+    {
+      "id": "2026-12-21-claude-56-models",
+      "date": "2026-12-21",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "model capability upgrade",
+      "impact": "Incremental",
+      "title": "Anthropic releases Claude Opus 5.6 and Claude Sonnet 5.6 at existing prices",
+      "whatChanged": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December at the same per-token prices as their predecessors. Anthropic reports improvements in coding, analysis and visual work. Amazon Bedrock and GitHub Copilot offer both models. GitHub requires data retention for Opus 5.6 unless an eligible enterprise uses zero data retention.",
+      "whyCare": "Teams can retest routing for visual, coding and repetitive work without a per-token price increase. Sonnet 5.6 can cost about 10% more in Claude Code at default effort because it uses more tools and context.",
+      "before": "Teams used Opus 5.5 and Sonnet 5.5, or other hosted frontier models, for these workloads.",
+      "after": "Teams can compare the 5.6 models for coding, knowledge and visual tasks. Use Opus 5.6 for harder work and Sonnet 5.6 for routine, high-volume tasks.",
+      "learn": "Test both models on representative workflows. Measure completion quality, tool use, latency and total cost against version 5.5 and alternatives such as GPT-6.3 Astra or Gemini 4 Neon. Check Opus 5.6 retention terms before routing Copilot traffic.",
+      "cloudPrimitives": [
+        "Compute",
+        "Security",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "Anthropic - Claude Opus 5.6 and Claude Sonnet 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "name": "AWS Machine Learning Blog - Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
+        },
+        {
+          "name": "GitHub Changelog - Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        }
+      ],
+      "architectureImplication": "Keep model choice behind task-level evaluations. Compare completed-task cost and review effort with earlier Claude versions and hosted alternatives. On GitHub Copilot, check retention policy before enabling Opus 5.6; eligible enterprises can use zero data retention.",
+      "tradeoffs": [
+        "Accuracy",
+        "Cost",
+        "Latency",
+        "Control",
+        "Security"
+      ],
+      "vendors": [
+        "Anthropic",
+        "AWS",
+        "GitHub"
+      ],
+      "decisions": [
+        "model-selection",
+        "cost-and-routing"
+      ]
+    }
+  ]
+}

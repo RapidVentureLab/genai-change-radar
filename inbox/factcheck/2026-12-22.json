@@ -1,0 +1,40 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-22T11:33:25+00:00",
+  "items": [
+    {
+      "id": "2026-12-21-claude-56-models",
+      "title": "Anthropic releases Claude Opus 5.6 and Claude Sonnet 5.6 at existing prices",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+        "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+      ],
+      "problems": [],
+      "notes": [
+        "All sources identify December 21, 2026 as the release or announcement date.",
+        "The Anthropic page says Sonnet 5.6 costs around 10% more in Claude Code at default effort.",
+        "The GitHub page says the models are generally available on a gradual rollout.",
+        "No action object is present in the item."
+      ]
+    },
+    {
+      "id": "2026-12-21-openai-gpt-62-cyber",
+      "title": "OpenAI offers GPT-6.2 Cyber to select Daybreak Red customers",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/",
+        "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+      ],
+      "problems": [
+        "The before claim says teams used source-based scanners and general-purpose models for security review | The sources do not describe prior team practices or say what tools teams used before.",
+        "The before claim says general models may restrict some offensive-security tasks | The sources describe restrictions on GPT-6.3 Astra and on GPT-6.2 Cyber, but do not establish a general claim about other general-purpose models."
+      ],
+      "notes": [
+        "Both sources give December 21, 2026 as the publication date.",
+        "No action object is present in the item."
+      ]
+    }
+  ]
+}

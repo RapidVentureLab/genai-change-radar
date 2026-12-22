@@ -6,7 +6,18 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 11:44:46 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:31:47 GMT</lastBuildDate>
+    <item>
+      <title>Anthropic releases Claude Opus 5.6 and Claude Sonnet 5.6 at existing prices</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-21-claude-56-models</link>
+      <guid isPermaLink="false">2026-12-21-claude-56-models</guid>
+      <pubDate>Mon, 21 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can retest routing for visual, coding and repetitive work without a per-token price increase. Sonnet 5.6 can cost about 10% more in Claude Code at default effort because it uses more tools and context. What to do: Test both models on representative workflows. Measure completion quality, tool use, latency and total cost against version 5.5 and alternatives such as GPT-6.3 Astra or Gemini 4 Neon. Check Opus 5.6 retention terms before routing Copilot traffic.</description>
+      <category>Model</category>
+      <category>Anthropic</category>
+      <category>AWS</category>
+      <category>GitHub</category>
+    </item>
     <item>
       <title>AWS adds numeric targets to SageMaker AI inference recommendations</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-18-aws-sagemaker-numeric-inference-targets</link>
@@ -455,15 +466,6 @@
       <description>You can replace separate classifier calls or generated-text parsing for bounded choices, and route low-confidence results to review. IBM Granite-Switch already offers a decision adapter, so test both against your own data before changing a control path. What to do: Compare Gemini Decision 1 with rules, existing classifiers and Granite-Switch on labeled examples. Measure calibration, latency, cost and human-review rates. Keep deterministic policy checks for decisions that need fixed outcomes.</description>
       <category>Model</category>
       <category>Google</category>
-    </item>
-    <item>
-      <title>AWS adds single-shot and passage-only retrieval to Bedrock Knowledge Bases</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-09-bedrock-single-shot-retrieval</link>
-      <guid isPermaLink="false">2026-11-09-bedrock-single-shot-retrieval</guid>
-      <pubDate>Mon, 09 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can set retrieval effort per request: return source passages, answer a direct question with one retrieval, or keep iterative search for complex questions. This can cut model calls and latency on simple queries while preserving multi-step retrieval for harder ones. What to do: Route direct questions to one iteration and passage-only workflows to zero. Test the iteration cap on multi-part queries, then compare latency, model calls, and answer quality with your existing retrieval path.</description>
-      <category>Data &amp; Knowledge</category>
-      <category>AWS</category>
     </item>
   </channel>
 </rss>
