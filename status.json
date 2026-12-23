@@ -1,15 +1,23 @@
 {
-  "lastScan": "2026-12-22T12:31:47+01:00",
-  "publishedLastScan": 1,
+  "lastScan": "2026-12-23T12:26:58+01:00",
+  "publishedLastScan": 0,
   "heldLastScan": 1,
   "factCheck": {
     "ran": true,
-    "checked": 2,
-    "supported": 1,
+    "checked": 1,
+    "supported": 0,
     "unsupported": 1,
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-23",
+      "title": "OpenAI adds research tools to ChatGPT for Financial Services",
+      "reasons": [
+        "Fact check: The item says the previous September release offered premium market data and financial research; the source does not mention a September release or describe its earlier capabilities.",
+        "Fact check: The item says teams still combined the September workflow with separate workflows for screening, diligence and client materials; the source says nothing about those earlier workflows."
+      ]
+    },
     {
       "day": "2026-12-22",
       "title": "OpenAI offers GPT-6.2 Cyber to select Daybreak Red customers",
@@ -73,13 +81,6 @@
       "title": "GitHub lets Copilot chain tools with local JavaScript",
       "reasons": [
         "architectureImplication: uses \", not ...\" contrast framing"
-      ]
-    },
-    {
-      "day": "2026-12-10",
-      "title": "AWS adds persistent agent failure tracking to AgentCore",
-      "reasons": [
-        "decisions: unknown value \"managed-vs-custom-agent-runtime\""
       ]
     }
   ]

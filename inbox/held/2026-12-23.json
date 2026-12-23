@@ -1,0 +1,47 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-22-openai-financial-services-expansion",
+      "date": "2026-12-22",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "financial research workflow",
+      "impact": "Incremental",
+      "title": "OpenAI adds research tools to ChatGPT for Financial Services",
+      "whatChanged": "OpenAI expanded ChatGPT for Financial Services on 22 December with Company Screeners and a financial search index. It added Email with ChatGPT and links from earnings transcripts to recordings. It added LSEG I/B/E/S estimates, Grata Intelligence private-company data, and shared ChatGPT history across its Excel, Word and PowerPoint add-ins. The Datasite MCP integration follows Datasite permissions.",
+      "whyCare": "You can research, shortlist companies and prepare client work in one managed product. Verify licensed-data entitlements, connector access and information barriers against your firm's policy.",
+      "before": "OpenAI's September release offered premium market data and financial research. Teams still combined it with separate workflows for company screening, diligence and client materials.",
+      "after": "OpenAI now offers financial search, screeners, earnings-call recordings and company datasets in one workspace. ChatGPT shares context across Office add-ins, and Datasite access follows permissions.",
+      "learn": "Check data licenses, access controls and information barriers before enabling new datasets and connectors. Compare the search and screening workflow with your existing research tools.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+        }
+      ],
+      "architectureImplication": "Use ChatGPT for Financial Services as a managed financial research workspace with licensed datasets and connected enterprise systems. Verify entitlements, role-based actions, information barriers and audit exports before moving regulated workflows into it.",
+      "tradeoffs": [
+        "Financial-sector scope",
+        "Integrated data rights",
+        "Vendor-specific workspace"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "build-vs-buy",
+        "integration-standards",
+        "security-and-guardrails"
+      ],
+      "heldReasons": [
+        "Fact check: The item says the previous September release offered premium market data and financial research; the source does not mention a September release or describe its earlier capabilities.",
+        "Fact check: The item says teams still combined the September workflow with separate workflows for screening, diligence and client materials; the source says nothing about those earlier workflows."
+      ]
+    }
+  ]
+}

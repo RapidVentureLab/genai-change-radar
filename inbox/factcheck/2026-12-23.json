@@ -1,0 +1,21 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-23T11:28:15+00:00",
+  "items": [
+    {
+      "id": "2026-12-22-openai-financial-services-expansion",
+      "title": "OpenAI adds research tools to ChatGPT for Financial Services",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ],
+      "problems": [
+        "The item says the previous September release offered premium market data and financial research; the source does not mention a September release or describe its earlier capabilities.",
+        "The item says teams still combined the September workflow with separate workflows for screening, diligence and client materials; the source says nothing about those earlier workflows."
+      ],
+      "notes": [
+        "The source is dated December 22, 2026, so it does not contradict the item's December 22 date."
+      ]
+    }
+  ]
+}
