@@ -1,0 +1,49 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-22-openai-financial-services-expansion",
+      "date": "2026-12-22",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "financial research workflow",
+      "impact": "Incremental",
+      "title": "OpenAI adds screeners and datasets to ChatGPT for Financial Services",
+      "whatChanged": "OpenAI made the update available to financial institutions on 22 December and added Company Screeners, a financial search index, Email with ChatGPT, and earnings-call playback. It added LSEG I/B/E/S consensus estimates, Grata private-company data, and a Datasite MCP connection. OpenAI also linked ChatGPT history, skills, plugins, account memory, and smart suggested prompts across its Excel, Word, and PowerPoint add-ins.",
+      "whyCare": "Financial teams can now move from research to Office work and deal-room documents in one governed workspace. You can compare the vertical product with separate data subscriptions and internal search, then check dataset coverage, firm entitlements, and controls.",
+      "before": "The September launch bundled premium market data with ChatGPT for research, modeling, and client materials. It lacked Company Screeners, the financial search index, additional datasets, and shared context across ChatGPT and Office.",
+      "after": "ChatGPT for Financial Services now screens companies, searches its financial index, and carries work across ChatGPT, Office add-ins, email, and Datasite. Teams can use LSEG I/B/E/S consensus estimates and Grata private-company data alongside existing feeds.",
+      "learn": "Compare the screeners and financial search with your existing terminal and internal search. Check licensing and workspace controls for each added data source. Pilot Office history sharing and Datasite MCP with a restricted group before broad access.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI - ChatGPT for Financial Services",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+        }
+      ],
+      "architectureImplication": "Teams can compare this vertical workspace with internal research tools and existing data platforms. Map each source's subscription rights and administrator controls, then pilot the Office and Datasite flows with a restricted group before broad use.",
+      "tradeoffs": [
+        "Data coverage",
+        "Subscription rights",
+        "Integration scope",
+        "Workspace controls"
+      ],
+      "vendors": [
+        "OpenAI"
+      ],
+      "decisions": [
+        "build-vs-buy",
+        "integration-standards",
+        "identity-and-permissions"
+      ],
+      "heldReasons": [
+        "Fact check: The item says the September launch bundled premium market data with ChatGPT for research, modeling, and client materials; the source says nothing about a September launch or that bundle.",
+        "Fact check: The item says the pre-update product lacked Company Screeners, the financial search index, additional datasets, and shared context across ChatGPT and Office; the source does not establish that these features were absent before the update."
+      ]
+    }
+  ]
+}

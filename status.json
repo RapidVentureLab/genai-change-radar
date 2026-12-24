@@ -1,5 +1,5 @@
 {
-  "lastScan": "2026-12-23T12:26:58+01:00",
+  "lastScan": "2026-12-24T12:27:06+01:00",
   "publishedLastScan": 0,
   "heldLastScan": 1,
   "factCheck": {
@@ -10,6 +10,14 @@
     "unverifiable": 0
   },
   "held": [
+    {
+      "day": "2026-12-24",
+      "title": "OpenAI adds screeners and datasets to ChatGPT for Financial Services",
+      "reasons": [
+        "Fact check: The item says the September launch bundled premium market data with ChatGPT for research, modeling, and client materials; the source says nothing about a September launch or that bundle.",
+        "Fact check: The item says the pre-update product lacked Company Screeners, the financial search index, additional datasets, and shared context across ChatGPT and Office; the source does not establish that these features were absent before the update."
+      ]
+    },
     {
       "day": "2026-12-23",
       "title": "OpenAI adds research tools to ChatGPT for Financial Services",
@@ -74,13 +82,6 @@
       "reasons": [
         "Fact check: The item says teams previously used hosted classifiers for decision and scoring calls | The source says such calls were needed but does not say teams previously used hosted classifiers.",
         "Fact check: The item lists OpenAI as a vendor | The source does not identify OpenAI as a vendor."
-      ]
-    },
-    {
-      "day": "2026-12-11",
-      "title": "GitHub lets Copilot chain tools with local JavaScript",
-      "reasons": [
-        "architectureImplication: uses \", not ...\" contrast framing"
       ]
     }
   ]
