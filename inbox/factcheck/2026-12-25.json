@@ -1,0 +1,19 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-25T11:31:23+00:00",
+  "items": [
+    {
+      "id": "2026-12-23-aws-agentcore-third-party-guardrails",
+      "title": "AWS adds third-party guardrails to Amazon Bedrock AgentCore",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-reference.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The AWS announcement is dated 23 December 2026, matching the item's date."
+      ]
+    }
+  ]
+}

@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 11:27:06 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 11:30:08 GMT</lastBuildDate>
+    <item>
+      <title>AWS adds third-party guardrails to Amazon Bedrock AgentCore</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-23-aws-agentcore-third-party-guardrails</link>
+      <guid isPermaLink="false">2026-12-23-aws-agentcore-third-party-guardrails</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Teams can reuse existing provider profiles and enforce checks at a shared AgentCore Gateway policy boundary. They avoid duplicate agent integrations, but provider latency and availability join the request path. What to do: Test policies in logging-only mode before enforcing them. Compare detection coverage and latency across supported providers. Scope checks to the gateway actions and data paths that need them.</description>
+      <category>Agent &amp; Infrastructure</category>
+      <category>AWS</category>
+    </item>
     <item>
       <title>Anthropic releases Claude Opus 5.6 and Claude Sonnet 5.6 at existing prices</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-21-claude-56-models</link>
@@ -457,15 +466,6 @@
       <category>Model</category>
       <category>IBM</category>
       <category>Open models</category>
-    </item>
-    <item>
-      <title>Google adds Gemini Decisions API for multimodal routing and checks</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-11-google-gemini-decisions-api</link>
-      <guid isPermaLink="false">2026-11-11-google-gemini-decisions-api</guid>
-      <pubDate>Wed, 11 Nov 2026 06:00:00 GMT</pubDate>
-      <description>You can replace separate classifier calls or generated-text parsing for bounded choices, and route low-confidence results to review. IBM Granite-Switch already offers a decision adapter, so test both against your own data before changing a control path. What to do: Compare Gemini Decision 1 with rules, existing classifiers and Granite-Switch on labeled examples. Measure calibration, latency, cost and human-review rates. Keep deterministic policy checks for decisions that need fixed outcomes.</description>
-      <category>Model</category>
-      <category>Google</category>
     </item>
   </channel>
 </rss>

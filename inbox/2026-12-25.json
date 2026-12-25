@@ -1,0 +1,48 @@
+{
+  "scannedAt": "2026-12-25T12:30:08+01:00",
+  "updates": [
+    {
+      "id": "2026-12-23-aws-agentcore-third-party-guardrails",
+      "date": "2026-12-23",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "third-party guardrail enforcement",
+      "impact": "Incremental",
+      "title": "AWS adds third-party guardrails to Amazon Bedrock AgentCore",
+      "whatChanged": "AWS made third-party guardrails generally available in Amazon Bedrock AgentCore Policy on 23 December. Teams can apply checks from five supported providers to prompts, model responses, and tool interactions routed through an AgentCore Gateway. Policy evaluates the results before selected agent actions proceed.",
+      "whyCare": "Teams can reuse existing provider profiles and enforce checks at a shared AgentCore Gateway policy boundary. They avoid duplicate agent integrations, but provider latency and availability join the request path.",
+      "before": "AgentCore Policy supported Amazon Bedrock Guardrails. Teams using other providers had to integrate them into agents or add another enforcement layer.",
+      "after": "Teams can register five third-party providers with AgentCore Identity and call their checks or profiles from gateway policies. The policy engine allows or denies governed requests before selected actions proceed.",
+      "learn": "Test policies in logging-only mode before enforcing them. Compare detection coverage and latency across supported providers. Scope checks to the gateway actions and data paths that need them.",
+      "cloudPrimitives": [
+        "Compute",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+        },
+        {
+          "name": "Amazon Bedrock AgentCore Developer Guide - Third-party guardrail reference",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-reference.html"
+        }
+      ],
+      "architectureImplication": "AgentCore Gateway and Policy can centralize provider-backed checks outside agent code. The design supports governed traffic, but needs provider licenses and credentials, gateway and policy setup, supported Regions, and explicit fail-closed and latency testing.",
+      "tradeoffs": [
+        "Provider latency",
+        "Provider availability",
+        "Coverage",
+        "Operational complexity"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "security-and-guardrails",
+        "managed-vs-custom-runtime",
+        "build-vs-buy"
+      ]
+    }
+  ]
+}
