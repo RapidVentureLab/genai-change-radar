@@ -1,0 +1,54 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-26-github-secret-scanning-anthropic-baseten-detectors",
+      "date": "2026-12-26",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "secret detector expansion",
+      "impact": "Incremental",
+      "title": "GitHub adds Anthropic and Baseten secret detectors",
+      "whatChanged": "On 26 December, GitHub added detectors for Anthropic OAuth access tokens, client secrets and refresh tokens, plus Baseten API keys. GitHub added push protection for all three Anthropic token types by default when teams enable push protection. GitHub also added detection for LogicMonitor SCIM tokens and Stone Pagamentos transactional PRD API keys.",
+      "whyCare": "Teams can block Anthropic OAuth tokens before commits and scan repositories for provider credentials. GitHub offers the update free for public repositories. Organization-owned private and internal repositories need GitHub Secret Protection.",
+      "before": "GitHub's provider-specific detector list lacked these credentials. Organizations could add custom patterns for secrets that default detectors missed.",
+      "after": "GitHub Secret Scanning detects three Anthropic OAuth token types and Baseten API keys. Push protection blocks Anthropic tokens by default when enabled. GitHub reports exposed Baseten keys to Baseten through its partner program.",
+      "learn": "Check whether private and internal repositories have GitHub Secret Protection. Enable push protection to block Anthropic OAuth tokens before a commit. Review the new detectors for existing credentials.",
+      "cloudPrimitives": [
+        "Security",
+        "Storage"
+      ],
+      "sources": [
+        {
+          "name": "GitHub Changelog - Secret scanning adds Anthropic and Baseten detectors",
+          "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+        },
+        {
+          "name": "GitHub Docs - Supported secret scanning patterns",
+          "url": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns"
+        },
+        {
+          "name": "GitHub Docs - About secret scanning",
+          "url": "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning"
+        }
+      ],
+      "architectureImplication": "Use GitHub's provider-specific detectors for these credentials. Reserve custom patterns for secret formats unique to your organization. Push protection adds a pre-commit control for Anthropic tokens. Alerts and provider notifications handle exposed keys.",
+      "tradeoffs": [
+        "Coverage",
+        "Plan entitlement",
+        "Credential rotation"
+      ],
+      "vendors": [
+        "GitHub",
+        "Anthropic"
+      ],
+      "decisions": [
+        "security-and-guardrails"
+      ],
+      "action": null,
+      "candidate": null,
+      "heldReasons": [
+        "action: must be an object"
+      ]
+    }
+  ]
+}

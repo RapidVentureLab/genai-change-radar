@@ -1,0 +1,20 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-27T11:09:56+00:00",
+  "items": [
+    {
+      "id": "2026-12-26-github-secret-scanning-anthropic-baseten-detectors",
+      "title": "GitHub adds Anthropic and Baseten secret detectors",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+        "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+        "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning"
+      ],
+      "problems": [],
+      "notes": [
+        "The changelog gives the exact release date as December 26, 2026."
+      ]
+    }
+  ]
+}

@@ -1,9 +1,22 @@
 {
-  "lastScan": "2026-12-26T11:57:05+01:00",
+  "lastScan": "2026-12-27T12:08:33+01:00",
   "publishedLastScan": 0,
-  "heldLastScan": 0,
-  "factCheck": null,
+  "heldLastScan": 1,
+  "factCheck": {
+    "ran": true,
+    "checked": 1,
+    "supported": 1,
+    "unsupported": 0,
+    "unverifiable": 0
+  },
   "held": [
+    {
+      "day": "2026-12-27",
+      "title": "GitHub adds Anthropic and Baseten secret detectors",
+      "reasons": [
+        "action: must be an object"
+      ]
+    },
     {
       "day": "2026-12-24",
       "title": "OpenAI adds screeners and datasets to ChatGPT for Financial Services",
@@ -68,14 +81,6 @@
       "title": "GitHub previews decision models in Copilot",
       "reasons": [
         "architectureImplication: uses \", not ...\" contrast framing"
-      ]
-    },
-    {
-      "day": "2026-12-13",
-      "title": "GitHub adds decision models to Copilot CLI and SDK",
-      "reasons": [
-        "Fact check: The item says teams previously used hosted classifiers for decision and scoring calls | The source says such calls were needed but does not say teams previously used hosted classifiers.",
-        "Fact check: The item lists OpenAI as a vendor | The source does not identify OpenAI as a vendor."
       ]
     }
   ]
