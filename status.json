@@ -1,9 +1,22 @@
 {
-  "lastScan": "2026-12-28T14:00:48+01:00",
+  "lastScan": "2026-12-29T13:26:51+01:00",
   "publishedLastScan": 0,
-  "heldLastScan": 0,
-  "factCheck": null,
+  "heldLastScan": 1,
+  "factCheck": {
+    "ran": true,
+    "checked": 1,
+    "supported": 0,
+    "unsupported": 1,
+    "unverifiable": 0
+  },
   "held": [
+    {
+      "day": "2026-12-29",
+      "title": "AWS opens preview of Amazon Bedrock Managed Agents for OpenAI",
+      "reasons": [
+        "Fact check: The before claim that teams chose a framework-specific runtime is not supported | The sources discuss teams building or hosting their own loops and session storage, but do not mention choosing a framework-specific runtime."
+      ]
+    },
     {
       "day": "2026-12-27",
       "title": "GitHub adds Anthropic and Baseten secret detectors",
@@ -66,13 +79,6 @@
     {
       "day": "2026-12-14",
       "title": "OpenAI brings Skydive desktop control to ChatGPT",
-      "reasons": [
-        "architectureImplication: uses \", not ...\" contrast framing"
-      ]
-    },
-    {
-      "day": "2026-12-14",
-      "title": "GitHub previews decision models in Copilot",
       "reasons": [
         "architectureImplication: uses \", not ...\" contrast framing"
       ]

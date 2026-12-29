@@ -1,0 +1,52 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-28-aws-bedrock-managed-agents-openai",
+      "date": "2026-12-28",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "managed agent runtime",
+      "impact": "Packaging / distribution",
+      "title": "AWS opens preview of Amazon Bedrock Managed Agents for OpenAI",
+      "whatChanged": "On 28 December, AWS opened a preview of Amazon Bedrock Managed Agents for OpenAI. The service runs OpenAI's Codex harness and manages agent loops, durable session state, context compaction and optional subagent orchestration. Teams choose OpenAI models on Bedrock and can run tools on self-hosted compute or Amazon Bedrock AgentCore Runtime. The preview has no separate service charge.",
+      "whyCare": "You can use OpenAI's Codex harness without operating the orchestration loop or session store, and choose AWS-managed or self-hosted tool compute. Check supported Regions and execution needs before deciding whether the preview fits.",
+      "before": "Teams built and hosted agent loops, handled session storage, or chose a framework-specific runtime.",
+      "after": "Amazon Bedrock runs the Codex harness and stores durable session state. Teams can run tools through AgentCore Gateway, AgentCore Runtime or self-hosted compute.",
+      "learn": "Prototype one long-running task in the preview. Check supported Regions, execution boundaries, session retention and CloudTrail data-event charges before production.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Introducing Amazon Bedrock Managed Agents for OpenAI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+        },
+        {
+          "name": "AWS - Set up permissions and prerequisites for Bedrock Managed Agents for OpenAI",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html"
+        }
+      ],
+      "architectureImplication": "Amazon Bedrock Managed Agents for OpenAI separates orchestration and session state from tool execution. Keep each execution identity scoped to its workspace and tools, then export the records you need before deleting a session.",
+      "tradeoffs": [
+        "Control",
+        "Security",
+        "Portability",
+        "Cost"
+      ],
+      "vendors": [
+        "AWS",
+        "OpenAI"
+      ],
+      "decisions": [
+        "managed-vs-custom-runtime",
+        "identity-and-permissions",
+        "deployment"
+      ],
+      "heldReasons": [
+        "Fact check: The before claim that teams chose a framework-specific runtime is not supported | The sources discuss teams building or hosting their own loops and session storage, but do not mention choosing a framework-specific runtime."
+      ]
+    }
+  ]
+}

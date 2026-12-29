@@ -1,0 +1,22 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-29T12:28:20+00:00",
+  "items": [
+    {
+      "id": "2026-12-28-aws-bedrock-managed-agents-openai",
+      "title": "AWS opens preview of Amazon Bedrock Managed Agents for OpenAI",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html"
+      ],
+      "problems": [
+        "The before claim that teams chose a framework-specific runtime is not supported | The sources discuss teams building or hosting their own loops and session storage, but do not mention choosing a framework-specific runtime."
+      ],
+      "notes": [
+        "The AWS blog gives 28 December 2026 as the announcement date.",
+        "The AWS blog says the preview has no separate charge and that standard model inference and resource rates apply."
+      ]
+    }
+  ]
+}
