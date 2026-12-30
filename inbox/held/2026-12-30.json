@@ -1,0 +1,55 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-28-aws-bedrock-managed-agents-openai",
+      "date": "2026-12-28",
+      "layer": "Agent & Infrastructure",
+      "kind": "signal",
+      "changeType": "managed agent preview",
+      "impact": "Step-change",
+      "title": "AWS previews Amazon Bedrock Managed Agents for OpenAI",
+      "whatChanged": "AWS previewed Amazon Bedrock Managed Agents for OpenAI (BMA) on 28 December. BMA runs OpenAI's Codex harness, agent loop, session history, context compaction, and optional subagent orchestration on Bedrock. Teams choose a supported OpenAI model and run local tools on self-hosted compute or AgentCore Runtime. BMA uses IAM and SigV4. The preview has no separate BMA fee.",
+      "whyCare": "You can use OpenAI's agent harness with Bedrock-managed inference and sessions while keeping tool execution on compute you control. Compare the preview with OpenAI-hosted Codex and AgentCore Runtime, which supplies execution compute but needs a separate agent harness.",
+      "before": "OpenAI hosted Codex. Bedrock teams built their own agent loop and session store or ran code on AgentCore Runtime.",
+      "after": "Bedrock now runs the Codex harness, model calls, and durable session history. Teams choose a supported model and use self-hosted compute or AgentCore Runtime for local tools. IAM roles and SigV4 govern service requests.",
+      "learn": "Check supported Regions and OpenAI model IDs. Test a multi-step task, session recovery, context compaction, and subagent execution. Map IAM roles, session state, tools, and execution compute. Compare the preview with OpenAI-hosted Codex and a custom AgentCore Runtime.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Security",
+        "Networking"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Introducing Amazon Bedrock Managed Agents for OpenAI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+        },
+        {
+          "name": "Amazon Bedrock User Guide - Managed Agents for OpenAI",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+        }
+      ],
+      "architectureImplication": "Keep Bedrock-managed orchestration and session records separate from tool execution and workspace data. Scope the session role to approved models and isolate the execution identity, tools, network, and workspace. Compare BMA with OpenAI-hosted Codex and a custom AgentCore harness for data location and operations.",
+      "tradeoffs": [
+        "Preview",
+        "Data placement",
+        "Execution isolation",
+        "Service dependency"
+      ],
+      "vendors": [
+        "AWS",
+        "OpenAI"
+      ],
+      "decisions": [
+        "managed-vs-custom-runtime",
+        "deployment",
+        "identity-and-permissions"
+      ],
+      "heldReasons": [
+        "Fact check: The item says that the prior setup used OpenAI-hosted Codex | Neither source establishes that OpenAI-hosted Codex was the prior setup.",
+        "Fact check: The item says Bedrock teams previously ran code on AgentCore Runtime | The sources explain AgentCore Runtime as a BMA execution environment but do not establish that it was the prior setup.",
+        "Fact check: The item says comparing BMA with OpenAI-hosted Codex and an AgentCore Runtime requires a separate agent harness | The sources mention OpenAI-hosted patterns and AgentCore Runtime but do not say this about the prior setup."
+      ]
+    }
+  ]
+}

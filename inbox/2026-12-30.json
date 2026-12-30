@@ -1,0 +1,50 @@
+{
+  "scannedAt": "2026-12-30T12:52:32.2734566+01:00",
+  "updates": [
+    {
+      "id": "2026-12-28-aws-quick-govcloud-west-workflows",
+      "date": "2026-12-28",
+      "layer": "Application & Workflow",
+      "kind": "signal",
+      "changeType": "govcloud workflow availability",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds Quick Flows and agent teams to GovCloud US-West",
+      "whatChanged": "AWS added Quick Flows, research, upgraded chat agents, and a new web experience to AWS GovCloud (US-West) on 28 December. Quick agents collaborate, use skills, and continue work after a browser closes. Microsoft 365 GCC High connections are supported. AWS says Quick data and inference stay in-region.",
+      "whyCare": "GovCloud teams can run cited research, repeatable Flows, and persistent collaborative agents on data and inference kept in US-West. Compare Quick's managed workflows with custom runtimes for connector coverage, model choice, and control.",
+      "before": "GovCloud Quick offered dashboards, chat agents, and data Q&A, but lacked Flows, research, collaborative agents, and Microsoft 365 GCC High connections.",
+      "after": "US-West users can build scheduled or on-demand Flows, run cited research, share task-specific skills across collaborating agents, and connect Microsoft 365 GCC High data. AWS says Quick data and model inference stay in-region.",
+      "learn": "Check GovCloud model and connector support, including Microsoft 365 GCC High requirements. Pilot a low-risk Flow and verify data residency, approval paths, and destination-system permissions before regulated work.",
+      "cloudPrimitives": [
+        "Compute",
+        "Storage",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/"
+        },
+        {
+          "name": "AWS GovCloud User Guide - Amazon Quick in AWS GovCloud (US)",
+          "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-aqs.html"
+        }
+      ],
+      "architectureImplication": "GovCloud US-West now hosts Quick's managed research and workflow features alongside in-region inference and data. Check regional feature limits and connector coverage. Compare Quick's managed Flows and agents with an existing workflow runtime against approval, identity, and data-residency controls.",
+      "tradeoffs": [
+        "Regional feature limits",
+        "Connector coverage",
+        "Managed orchestration",
+        "Data residency"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "compliance",
+        "build-vs-buy"
+      ]
+    }
+  ]
+}

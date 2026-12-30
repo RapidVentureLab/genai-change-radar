@@ -1,0 +1,40 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-30T11:54:21+00:00",
+  "items": [
+    {
+      "id": "2026-12-28-aws-bedrock-managed-agents-openai",
+      "title": "AWS previews Amazon Bedrock Managed Agents for OpenAI",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+      ],
+      "problems": [
+        "The item says that the prior setup used OpenAI-hosted Codex | Neither source establishes that OpenAI-hosted Codex was the prior setup.",
+        "The item says Bedrock teams previously ran code on AgentCore Runtime | The sources explain AgentCore Runtime as a BMA execution environment but do not establish that it was the prior setup.",
+        "The item says comparing BMA with OpenAI-hosted Codex and an AgentCore Runtime requires a separate agent harness | The sources mention OpenAI-hosted patterns and AgentCore Runtime but do not say this about the prior setup."
+      ],
+      "notes": [
+        "The blog gives the announcement date as 28 December 2026.",
+        "The sources confirm no additional BMA charge during preview, with model and resource usage billed separately.",
+        "The item has no action field."
+      ]
+    },
+    {
+      "id": "2026-12-28-aws-quick-govcloud-west-workflows",
+      "title": "AWS adds Quick Flows and agent teams to GovCloud US-West",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+        "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-aqs.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The What's New page gives the announcement date as 28 December 2026.",
+        "The source describes Quick features in GovCloud US-West as limited and lists Microsoft 365 GCC High connectors as the supported mode.",
+        "The item has no action field."
+      ]
+    }
+  ]
+}
