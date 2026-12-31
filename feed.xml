@@ -6,7 +6,16 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Wed, 30 Dec 2026 11:52:32 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:15:12 GMT</lastBuildDate>
+    <item>
+      <title>AWS adds SageMaker recommendations to HyperPod</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-30-aws-sagemaker-inference-recommendations-hyperpod</link>
+      <guid isPermaLink="false">2026-12-30-aws-sagemaker-inference-recommendations-hyperpod</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can tune HyperPod with measurements from your cluster's GPU, network, and Kubernetes setup, then deploy a measured manifest. Benchmark jobs add temporary capacity and use team quota, so schedule runs and inspect validity flags. What to do: Compare recommendations with existing load tests using representative traffic. Check quota, temporary node cost, measurement validity, and manifest settings before deployment. Keep manual tuning for instance or serving options that the job does not test.</description>
+      <category>Production &amp; Business</category>
+      <category>AWS</category>
+    </item>
     <item>
       <title>AWS adds Quick Flows and agent teams to GovCloud US-West</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-28-aws-quick-govcloud-west-workflows</link>
@@ -456,15 +465,6 @@
       <description>If you embed llama.cpp, explicit versioning lets you assess when updates may break your build and set upgrade policy. It improves dependency planning, but it does not promise ABI compatibility across major versions. What to do: Pin the 1.0.0 release in your build and test future major-version updates as breaking changes. Check backend and model support against your deployment targets.</description>
       <category>Agent &amp; Infrastructure</category>
       <category>Other</category>
-    </item>
-    <item>
-      <title>AWS offers SGLang on Trainium in public preview</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-12-aws-sglang-neuron-preview</link>
-      <guid isPermaLink="false">2026-11-12-aws-sglang-neuron-preview</guid>
-      <pubDate>Thu, 12 Nov 2026 06:00:00 GMT</pubDate>
-      <description>Teams can test the SGLang scheduler and APIs on AWS accelerators, adding a path beyond GPU-based SGLang deployments. The public preview and limited supported configurations require workload-level validation before production use. What to do: Test supported models and instance types against your current serving stack. Measure throughput, latency, compilation time and operational effort before shifting production traffic.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>AWS</category>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,20 @@
+{
+  "ran": true,
+  "checkedAt": "2026-12-31T12:16:52+00:00",
+  "items": [
+    {
+      "id": "2026-12-30-aws-sagemaker-inference-recommendations-hyperpod",
+      "title": "AWS adds SageMaker recommendations to HyperPod",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The primary source is dated 30 December 2026 and says the availability begins on that date.",
+        "The item says no action deadline because the item has no action field."
+      ]
+    }
+  ]
+}

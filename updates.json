@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-12-30T12:52:32.2734566+01:00",
+  "updatedAt": "2026-12-31T13:15:12+01:00",
   "mentalModel": {
     "layers": [
       {
@@ -6205,6 +6205,50 @@
         "deployment",
         "compliance",
         "build-vs-buy"
+      ]
+    },
+    {
+      "id": "2026-12-30-aws-sagemaker-inference-recommendations-hyperpod",
+      "date": "2026-12-30",
+      "layer": "Production & Business",
+      "kind": "signal",
+      "changeType": "hyperpod inference benchmarking",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds SageMaker recommendations to HyperPod",
+      "whatChanged": "On 30 December, AWS made Amazon SageMaker AI inference recommendations available on SageMaker HyperPod clusters orchestrated by Amazon EKS. A job adds a temporary benchmark node, tests serving configurations against workload settings, and saves ranked metrics and Kubernetes manifests to S3. Teams can apply model optimizations such as speculative decoding and kernel tuning.",
+      "whyCare": "You can tune HyperPod with measurements from your cluster's GPU, network, and Kubernetes setup, then deploy a measured manifest. Benchmark jobs add temporary capacity and use team quota, so schedule runs and inspect validity flags.",
+      "before": "SageMaker recommendations benchmarked on service-provisioned instances and returned SageMaker endpoint configurations. HyperPod teams benchmarked separately and translated results into Kubernetes manifests.",
+      "after": "Recommendations run on a temporary HyperPod node inside the cluster and return measured Kubernetes Deployment and Service manifests. Clusters using the HyperPod inference operator also get an inference endpoint configuration.",
+      "learn": "Compare recommendations with existing load tests using representative traffic. Check quota, temporary node cost, measurement validity, and manifest settings before deployment. Keep manual tuning for instance or serving options that the job does not test.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS Machine Learning Blog - Amazon SageMaker Optimized Generative AI inference recommendations on HyperPod",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+        },
+        {
+          "name": "Amazon SageMaker AI User Guide - Inference optimization",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+        }
+      ],
+      "architectureImplication": "Run tuning jobs beside the Kubernetes and networking setup that serves production traffic. Review the generated manifest before applying it. Include benchmark capacity, load-generator cost, cluster quota, and measurement validity in the deployment plan.",
+      "tradeoffs": [
+        "Benchmark representativeness",
+        "Cluster quota",
+        "Temporary compute cost",
+        "AWS-specific"
+      ],
+      "vendors": [
+        "AWS"
+      ],
+      "decisions": [
+        "deployment",
+        "cost-and-routing"
       ]
     }
   ],
