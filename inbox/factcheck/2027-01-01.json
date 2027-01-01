@@ -1,0 +1,24 @@
+{
+  "ran": true,
+  "checkedAt": "2027-01-01T12:46:54+00:00",
+  "items": [
+    {
+      "id": "2026-12-30-aws-kimi-k3-2-flash-bedrock",
+      "title": "AWS adds Kimi K3.2 Flash to Amazon Bedrock",
+      "verdict": "unsupported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+        "https://www.kimi.ai/blog/kimi-k3-2-flash"
+      ],
+      "problems": [
+        "The item says Kimi K3.2 Flash was already available through Kimi products before 30 December; the Moonshot source says it was being introduced and rolled out that day.",
+        "The item says AWS previously listed Kimi K3.1 Pro as its Kimi option for complex planning; the sources say K3.1 Pro remains stronger for demanding tasks, but do not establish AWS's prior listing."
+      ],
+      "notes": [
+        "AWS gives the announcement date as 30 December 2026.",
+        "The Moonshot page says availability began on 30 December 2026 but does not give a separate date of publication.",
+        "The item has no action field or action deadline."
+      ]
+    }
+  ]
+}

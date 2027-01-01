@@ -1,0 +1,52 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-30-aws-kimi-k3-2-flash-bedrock",
+      "date": "2026-12-30",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "managed model availability",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds Kimi K3.2 Flash to Amazon Bedrock",
+      "whatChanged": "AWS added Moonshot AI's Kimi K3.2 Flash to Amazon Bedrock on 30 December. The model accepts text, image, and video inputs, supports a 1-million-token context window and explicit prompt caching, and runs through cross-Region inference in commercial Bedrock regions.",
+      "whyCare": "You can evaluate a hosted option for high-volume extraction and parallel agent work without operating the model service. Benchmark its quality, latency, and Bedrock price against your current models before routing production traffic.",
+      "before": "Kimi K3.2 Flash was available through Kimi products. AWS listed Kimi K3.1 Pro as its Kimi option for complex planning.",
+      "after": "Amazon Bedrock now serves Kimi K3.2 Flash through cross-Region inference. It supports explicit prompt caching.",
+      "learn": "Benchmark K3.2 Flash against your current models on representative requests. Compare quality, end-to-end latency, price, and regional routing before assigning production traffic.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Storage",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New: Kimi K3.2 Flash now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/"
+        },
+        {
+          "name": "Moonshot AI: Meet Kimi K3.2 Flash",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        }
+      ],
+      "architectureImplication": "Teams can route high-volume and latency-sensitive requests to Kimi K3.2 Flash on Amazon Bedrock and keep complex planning on a stronger model. Validate regional inference paths, caching, and quality on production-like traffic.",
+      "tradeoffs": [
+        "AWS-specific availability",
+        "Cross-Region inference",
+        "Model quality versus latency"
+      ],
+      "vendors": [
+        "AWS",
+        "Open models"
+      ],
+      "decisions": [
+        "model-selection",
+        "deployment"
+      ],
+      "heldReasons": [
+        "Fact check: The item says Kimi K3.2 Flash was already available through Kimi products before 30 December; the Moonshot source says it was being introduced and rolled out that day.",
+        "Fact check: The item says AWS previously listed Kimi K3.1 Pro as its Kimi option for complex planning; the sources say K3.1 Pro remains stronger for demanding tasks, but do not establish AWS's prior listing."
+      ]
+    }
+  ]
+}
