@@ -6,7 +6,17 @@
     <description>What changed in GenAI, and what it means for the systems you design.</description>
     <language>en</language>
     <copyright>Stories licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit The Daily Model with a link.</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 12:45:44 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:27:47 GMT</lastBuildDate>
+    <item>
+      <title>AWS adds Kimi K3.2 Flash to Amazon Bedrock</title>
+      <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-30-aws-bedrock-kimi-k32-flash</link>
+      <guid isPermaLink="false">2026-12-30-aws-bedrock-kimi-k32-flash</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+      <description>You can test Flash for managed, high-volume document processing and parallel agent tasks. Reserve Kimi K3.1 Pro for complex planning. Compare quality, latency and Bedrock pricing with your current models before routing production traffic. What to do: Test Flash on representative document and agent tasks. Compare quality, latency and total cost with Kimi K3.1 Pro and your current models. Check cross-Region routing against data residency requirements.</description>
+      <category>Model</category>
+      <category>AWS</category>
+      <category>Open models</category>
+    </item>
     <item>
       <title>AWS adds SageMaker recommendations to HyperPod</title>
       <link>https://thedailymodel.rapidventurelab.com/#item-2026-12-30-aws-sagemaker-inference-recommendations-hyperpod</link>
@@ -456,15 +466,6 @@
       <description>You can offer a Copilot app workflow for GHES repositories. The separate GitHub.com or GHE.com sign-in and the lack of cloud sessions still limit which work can run through the app. What to do: Check whether your GHES users need the app, and test repository, issue, and pull-request workflows. Keep cloud sessions out of the rollout plan.</description>
       <category>Application &amp; Workflow</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>ggml-org versions llama.cpp 1.0 and defines its API compatibility policy</title>
-      <link>https://thedailymodel.rapidventurelab.com/#item-2026-11-13-llama-cpp-v1</link>
-      <guid isPermaLink="false">2026-11-13-llama-cpp-v1</guid>
-      <pubDate>Fri, 13 Nov 2026 06:00:00 GMT</pubDate>
-      <description>If you embed llama.cpp, explicit versioning lets you assess when updates may break your build and set upgrade policy. It improves dependency planning, but it does not promise ABI compatibility across major versions. What to do: Pin the 1.0.0 release in your build and test future major-version updates as breaking changes. Check backend and model support against your deployment targets.</description>
-      <category>Agent &amp; Infrastructure</category>
-      <category>Other</category>
     </item>
   </channel>
 </rss>

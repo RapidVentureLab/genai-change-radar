@@ -1,0 +1,20 @@
+{
+  "ran": true,
+  "checkedAt": "2027-01-02T11:30:37+00:00",
+  "items": [
+    {
+      "id": "2026-12-30-aws-bedrock-kimi-k32-flash",
+      "title": "AWS adds Kimi K3.2 Flash to Amazon Bedrock",
+      "verdict": "supported",
+      "sourcesRead": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+        "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "problems": [],
+      "notes": [
+        "The AWS announcement states December 30, 2026; the Moonshot page says the rollout is available today and does not print a day."
+      ]
+    }
+  ]
+}

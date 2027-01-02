@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2027-01-01T13:45:44.752+01:00",
+  "updatedAt": "2027-01-02T12:27:47+01:00",
   "mentalModel": {
     "layers": [
       {
@@ -6249,6 +6249,55 @@
       "decisions": [
         "deployment",
         "cost-and-routing"
+      ]
+    },
+    {
+      "id": "2026-12-30-aws-bedrock-kimi-k32-flash",
+      "date": "2026-12-30",
+      "layer": "Model",
+      "kind": "signal",
+      "changeType": "managed model availability",
+      "impact": "Packaging / distribution",
+      "title": "AWS adds Kimi K3.2 Flash to Amazon Bedrock",
+      "whatChanged": "AWS added Moonshot AI's Kimi K3.2 Flash to Amazon Bedrock on 30 December. Moonshot describes the open-weight model as faster and lower cost, with a 1-million-token context window and image and video input. Bedrock supports explicit prompt caching and cross-Region inference. AWS positions Flash for high-volume requests and parallel subagents, and Kimi K3.1 Pro for complex planning.",
+      "whyCare": "You can test Flash for managed, high-volume document processing and parallel agent tasks. Reserve Kimi K3.1 Pro for complex planning. Compare quality, latency and Bedrock pricing with your current models before routing production traffic.",
+      "before": "Kimi offered K3.2 Flash through its own apps, while Bedrock had K3.1 Pro for complex work and no Flash model for high-volume tasks.",
+      "after": "Bedrock now offers K3.2 Flash for high-volume and latency-sensitive tasks, with a 1-million-token context, image and video input, explicit prompt caching and cross-Region inference.",
+      "learn": "Test Flash on representative document and agent tasks. Compare quality, latency and total cost with Kimi K3.1 Pro and your current models. Check cross-Region routing against data residency requirements.",
+      "cloudPrimitives": [
+        "Compute",
+        "Networking",
+        "Security"
+      ],
+      "sources": [
+        {
+          "name": "AWS What's New - Kimi K3.2 Flash now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/"
+        },
+        {
+          "name": "Moonshot AI - Kimi K3.2 Flash",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "name": "Amazon Bedrock User Guide - Cross-Region inference",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+        }
+      ],
+      "architectureImplication": "Route routine document extraction and parallel agent subtasks to Flash. Reserve Kimi K3.1 Pro for orchestration and difficult reviews. Account for model quality, Bedrock pricing, prompt-cache behavior and cross-Region data processing in routing policy.",
+      "tradeoffs": [
+        "Bedrock pricing not stated",
+        "Cross-Region data processing",
+        "Model quality versus latency",
+        "AWS-specific"
+      ],
+      "vendors": [
+        "AWS",
+        "Open models"
+      ],
+      "decisions": [
+        "model-selection",
+        "cost-and-routing",
+        "deployment"
       ]
     }
   ],

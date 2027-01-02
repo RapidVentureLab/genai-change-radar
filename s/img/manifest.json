@@ -145,5 +145,6 @@
   "2026-12-21-claude-56-models": "a1a18a7751d4",
   "2026-12-23-aws-agentcore-third-party-guardrails": "b4c6c7b8dd41",
   "2026-12-28-aws-quick-govcloud-west-workflows": "c709817c5893",
-  "2026-12-30-aws-sagemaker-inference-recommendations-hyperpod": "faaf0d6db418"
+  "2026-12-30-aws-sagemaker-inference-recommendations-hyperpod": "faaf0d6db418",
+  "2026-12-30-aws-bedrock-kimi-k32-flash": "59e0add906ce"
 }
